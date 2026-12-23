@@ -1,3 +1,4 @@
+import { getRequestListener } from '@hono/node-server';
 import app from '../lib/api.ts';
 
-Bun.serve({ fetch: app.fetch });
+export default getRequestListener(app.fetch, { overrideGlobalObjects: false });

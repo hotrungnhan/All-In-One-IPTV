@@ -11,7 +11,7 @@ let cached: { value: ReturnType<typeof loadPlaylists>; expires: number } | undef
 
 function readPlaylists() {
   if (!cached || Date.now() >= cached.expires) {
-    const value = loadPlaylists(Bun.env.IPTV_LOCAL_M3U === '1').catch((error) => {
+    const value = loadPlaylists(process.env.IPTV_LOCAL_M3U === '1').catch((error) => {
       if (cached?.value === value) cached = undefined;
       throw error;
     });

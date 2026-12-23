@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+
 export const playlistDirectory = 'data';
 export const playlists = {
   fpt: 'fpt.udp.m3u',
@@ -83,7 +85,7 @@ export async function loadPlaylists(local = false) {
         // Use the bundled M3U if GitHub is unavailable.
       }
     }
-    return [provider, parsePlaylist(await Bun.file(path).text(), provider)] as const;
+    return [provider, parsePlaylist(await readFile(path, 'utf8'), provider)] as const;
   }));
   return Object.fromEntries(entries);
 }
