@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/refresh.yml'
-      - 'channels.json'
+      - 'lib/**'
+      - 'scripts/**'
       - 'public/**'
-      - 'playlists.py'
       - 'profiles.json'
   schedule:
     - cron: '17 18 * * *'
@@ -28,11 +28,6 @@ on:
       search:
         description: 'Tìm theo tên kênh, mã EPG hoặc nhóm.'
         type: string
-      status:
-        description: 'Trạng thái kênh.'
-        type: choice
-        options: [enabled, disabled, all]
-        default: enabled
 
 permissions:
   contents: read
@@ -48,30 +43,22 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-      - name: Refresh JSON and M3U
-        if: github.event_name != 'push'
-        run: python3 playlists.py refresh
-      - name: Save requested playlist profile
-        if: github.event_name == 'workflow_dispatch' && inputs.profile != ''
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Build playlists from upstream M3U
         env:
-          PROFILE: ${{ inputs.profile }}
-          PROXY: ${{ inputs.proxy }}
-          GROUP: ${{ inputs.group }}
-          TAG: ${{ inputs.tag }}
-          SEARCH: ${{ inputs.search }}
-          STATUS: ${{ inputs.status }}
-        run: |
-          arguments=(--proxy="$PROXY" --q="$SEARCH" --status="$STATUS")
-          if [[ -n "$GROUP" ]]; then arguments+=(--group="$GROUP"); fi
-          if [[ -n "$TAG" ]]; then arguments+=(--tag="$TAG"); fi
-          python3 playlists.py profile "${arguments[@]}" -- "$PROFILE"
-      - name: Build Pages files
-        run: python3 playlists.py publish "$RUNNER_TEMP/iptv-pages"
+          IPTV_PROFILE: ${{ inputs.profile }}
+          IPTV_PROXY: ${{ inputs.proxy }}
+          IPTV_GROUP: ${{ inputs.group }}
+          IPTV_TAG: ${{ inputs.tag }}
+          IPTV_SEARCH: ${{ inputs.search }}
+        run: node scripts/publish.js "$RUNNER_TEMP/iptv-pages"
       - name: Commit changes
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add channels.json profiles.json http.m3u fpt.udp.m3u viettel.udp.m3u vnpt.udp.m3u
+          git add profiles.json http.m3u fpt.udp.m3u viettel.udp.m3u vnpt.udp.m3u
           if ! git diff --cached --quiet; then
             git commit -m 'chore: update published IPTV playlists'
             git push

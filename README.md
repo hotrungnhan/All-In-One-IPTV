@@ -22,4 +22,6 @@ Có thể lặp tham số `group` để lấy nhiều nhóm. Ví dụ [VNPT qua 
 
 ## Dữ liệu
 
-[channels.json](channels.json) chứa danh sách kênh, thuộc tính M3U, phiên bản nguồn và các cờ lọc. Đặt `enabled: false` để ẩn một bản ghi. GitHub Actions làm mới danh sách hằng ngày lúc 01:17 giờ Việt Nam. Vercel đọc JSON cập nhật từ nhánh `main` khi tạo playlist. Các cấu hình Pages đã xuất bản nằm trong [profiles.json](profiles.json).
+Vercel và GitHub Actions dùng chung bộ đọc M3U trong [lib/playlist.js](lib/playlist.js). Bộ đọc lấy playlist trực tiếp từ nguồn, áp dụng [các URL logo thay thế](lib/logo-overrides.json) và nhận diện nhóm kênh qua thông tin trong M3U. Vercel dùng các tệp M3U đã lưu trong kho khi nguồn tạm thời không tải được.
+
+GitHub Actions tạo lại các tệp M3U trong kho và xuất bản GitHub Pages lúc 01:17 giờ Việt Nam mỗi ngày. Cấu hình link tĩnh nằm trong [profiles.json](profiles.json). Có thể chạy [Publish IPTV playlists](https://github.com/hotrungnhan/All-In-One-IPTV/actions/workflows/refresh.yml) để cập nhật ngay.

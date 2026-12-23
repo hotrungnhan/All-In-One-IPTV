@@ -3,6 +3,9 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": "public",
+  "functions": {
+    "api/playlist.js": { "includeFiles": "*.m3u" }
+  },
   "rewrites": [
     { "source": "/http.m3u", "destination": "/api/playlist?playlist=http" },
     { "source": "/fpt.udp.m3u", "destination": "/api/playlist?playlist=fpt" },
