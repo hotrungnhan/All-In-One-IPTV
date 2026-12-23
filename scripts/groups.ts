@@ -1,3 +1,5 @@
+import { searchKey, type Playlist } from '../lib/playlist.ts';
+
 const titles = [
   'VTV',
   'HTV & HTVC',
@@ -17,11 +19,7 @@ const titles = [
   'Khác',
 ];
 
-export const groupTitles = titles.map((title, index) => `${String(index + 1).padStart(2, '0')} ${title}`);
-
-export function searchKey(text) {
-  return text.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{Mark}/gu, '').replace(/đ/g, 'd');
-}
+const groupTitles = titles.map((title, index) => `${String(index + 1).padStart(2, '0')} ${title}`);
 
 const topics = {
   4: [
@@ -47,7 +45,7 @@ const topics = {
   ],
 };
 const topicByChannel = new Map(Object.entries(topics).flatMap(([number, channels]) =>
-  channels.map((channel) => [channel, Number(number)])));
+  channels.map((channel) => [channel, Number(number)] as const)));
 
 const regions = {
   11: [
@@ -61,12 +59,20 @@ const regions = {
   13: ['dongnai', 'cantho', 'tayninh', 'dongthap', 'angiang', 'camau'],
 };
 const regionByChannel = new Map(Object.entries(regions).flatMap(([number, channels]) =>
-  channels.map((channel) => [channel, Number(number)])));
+  channels.map((channel) => [channel, Number(number)] as const)));
 
-export function normalizeGroups(playlist) {
+function tagFor(group: string, name: string) {
+  if (group === 'FPT Advertisement' || name.toLowerCase() === 'mytv promo') return 'ads';
+  if (group === 'Phát Thanh') return 'radio';
+  if (group.endsWith(' Service') || name.startsWith('(')) return 'service';
+  return 'tv';
+}
+
+export function normalizeGroups(playlist: Playlist) {
   for (const channel of playlist.channels) {
-    const { attributes, name, tag } = channel;
+    const { attributes, name } = channel;
     const sourceGroup = attributes['group-title'] ?? '';
+    const tag = attributes['tvg-tag'] ?? tagFor(sourceGroup, name);
     const originalGroup = searchKey(sourceGroup);
     const title = name.replace(/\s+\((?:[248]K|U?F?HD|SD|H26[45])\b[^)]*\)$/i, '').replace(/\s+(?:HD|SD)$/i, '');
     const id = searchKey(attributes['tvg-id'] || title);
@@ -78,7 +84,7 @@ export function normalizeGroups(playlist) {
     else if (tag !== 'ads') {
       if (originalGroup === 'vtv') number = 1;
       else if (/^vinhlong\d+(?:hd)?$/.test(id)) number = 3;
-      else if (topicByChannel.has(id)) number = topicByChannel.get(id);
+      else if (topicByChannel.has(id)) number = topicByChannel.get(id) ?? number;
       else if (originalGroup === 'htv' || originalGroup === 'htv/htvc') number = 2;
       else if (region) number = region;
       else if (originalGroup.startsWith('quoc te')) number = 14;

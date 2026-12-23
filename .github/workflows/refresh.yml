@@ -1,95 +1,33 @@
-name: Publish IPTV playlists
+name: Refresh IPTV data
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/refresh.yml'
-      - 'lib/**'
-      - 'scripts/**'
-      - 'data/*.m3u'
-      - 'src/**'
-      - 'index.html'
-      - 'vite.config.js'
-      - 'package.json'
-      - 'bun.lock'
-      - 'profiles.json'
   schedule:
     - cron: '17 18 * * *'
   workflow_dispatch:
-    inputs:
-      profile:
-        description: 'Tên cho URL playlist. Để trống để cập nhật các playlist hiện có.'
-        type: string
-      proxy:
-        description: 'Địa chỉ udpxy, ví dụ 192.168.1.1:4022. Để trống để dùng multicast.'
-        type: string
-      group:
-        description: 'Tên nhóm kênh, ví dụ VTV.'
-        type: string
-      tag:
-        description: 'Nhãn, ví dụ tv, radio hoặc service.'
-        type: string
-      search:
-        description: 'Tìm theo tên kênh, mã EPG hoặc nhóm.'
-        type: string
 
 permissions:
-  contents: read
+  contents: write
 
-concurrency: publish-iptv-pages
+concurrency: refresh-iptv-data
 
 jobs:
-  build:
+  refresh:
     if: github.ref == 'refs/heads/main'
-    permissions:
-      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.14
-      - name: Build playlist picker
-        run: |
-          bun install --frozen-lockfile
-          bun run build
-      - name: Build playlists from upstream M3U
-        env:
-          IPTV_PROFILE: ${{ inputs.profile }}
-          IPTV_PROXY: ${{ inputs.proxy }}
-          IPTV_GROUP: ${{ inputs.group }}
-          IPTV_TAG: ${{ inputs.tag }}
-          IPTV_SEARCH: ${{ inputs.search }}
-        run: node scripts/publish.js "$RUNNER_TEMP/iptv-pages"
-      - name: Commit changes
+      - name: Refresh playlists
+        run: bun scripts/refresh.ts
+      - name: Commit data changes
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add profiles.json data/*.m3u
+          git add data/*.m3u
           if ! git diff --cached --quiet; then
-            git commit -m 'chore: update published IPTV playlists'
+            git commit -m 'chore: refresh IPTV data'
             git push
           fi
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: ${{ runner.temp }}/iptv-pages
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

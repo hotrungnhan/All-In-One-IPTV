@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { proxyBase } from '../lib/proxy.js';
+import { proxyBase } from '../lib/proxy.ts';
+import type { GroupOption, Provider } from '../lib/playlist.ts';
 import './style.css';
 
-const api = location.hostname.endsWith('.github.io') ? 'https://nhan-iptv.vercel.app' : location.origin;
-const providers = { fpt: 'FPT', viettel: 'Viettel', vnpt: 'VNPT / MyTV' };
+const api = location.origin;
+const providers: Record<Exclude<Provider, 'http'>, string> = { fpt: 'FPT', viettel: 'Viettel', vnpt: 'VNPT / MyTV' };
 
-function ChannelGroups({ groups, selected, onChange }) {
+function ChannelGroups({ groups, selected, onChange }: {
+  groups: GroupOption[];
+  selected: Set<string>;
+  onChange: (name: string, checked: boolean) => void;
+}) {
   return (
     <fieldset className="mt-4">
       <legend className="sr-only">Nhóm kênh</legend>
@@ -30,13 +35,13 @@ function ChannelGroups({ groups, selected, onChange }) {
 
 function App() {
   const [mode, setMode] = useState('udp');
-  const [provider, setProvider] = useState('fpt');
+  const [provider, setProvider] = useState<Exclude<Provider, 'http'>>('fpt');
   const [useProxy, setUseProxy] = useState(true);
   const [proxy, setProxy] = useState('http://192.168.1.1:4022');
   const [useGroups, setUseGroups] = useState(false);
-  const [options, setOptions] = useState(null);
+  const [options, setOptions] = useState<Record<string, GroupOption[]> | null>(null);
   const [optionsFailed, setOptionsFailed] = useState(false);
-  const [selections, setSelections] = useState({});
+  const [selections, setSelections] = useState<Record<string, Set<string>>>({});
   const [copyStatus, setCopyStatus] = useState('');
 
   useEffect(() => {
@@ -82,7 +87,7 @@ function App() {
   const playlist = error ? '' : url.href;
   url.searchParams.set('download', '1');
 
-  function changeGroup(name, checked) {
+  function changeGroup(name: string, checked: boolean) {
     const next = new Set(selected);
     if (checked) next.add(name);
     else next.delete(name);
@@ -94,7 +99,7 @@ function App() {
       await navigator.clipboard.writeText(playlist);
       setCopyStatus('Đã sao chép URL.');
     } catch {
-      document.getElementById('playlist').select();
+      document.querySelector<HTMLInputElement>('#playlist')?.select();
       setCopyStatus('Nhấn Ctrl+C hoặc ⌘C để sao chép URL.');
     }
   }
@@ -125,7 +130,7 @@ function App() {
           {multicast && (
             <div className="mt-5 grid gap-4" id="udp-fields">
               <label className="field" htmlFor="provider">Nhà mạng
-                <select className="control" id="provider" value={provider} onChange={(event) => setProvider(event.target.value)}>
+                <select className="control" id="provider" value={provider} onChange={(event) => setProvider(event.target.value as Exclude<Provider, 'http'>)}>
                   {Object.entries(providers).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
                 </select>
               </label>

@@ -5,12 +5,12 @@
     "": {
       "name": "nhan-iptv",
       "dependencies": {
-        "@hono/node-server": "^2.1.13",
         "hono": "^5.0.5",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
       },
       "devDependencies": {
+        "@hono/node-server": "^2.1.13",
         "@tailwindcss/vite": "^4.3.5",
         "@vitejs/plugin-react": "^6.4.0",
         "tailwindcss": "^4.3.5",

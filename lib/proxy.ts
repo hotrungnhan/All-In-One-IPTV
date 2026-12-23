@@ -1,4 +1,4 @@
-export function proxyBase(input) {
+export function proxyBase(input: string) {
   const value = input.trim();
   if (!value || /[\s\\]/u.test(value)) throw new TypeError('Nhập URL hoặc địa chỉ udpxy hợp lệ.');
   const explicitScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(value);

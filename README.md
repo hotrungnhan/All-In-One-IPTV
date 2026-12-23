@@ -1,6 +1,6 @@
 # All-In-One IPTV
 
-Danh sách kênh HTTP và multicast cho FPT, Viettel và VNPT/MyTV. Mở trình tạo playlist, chọn nguồn và nhóm kênh, rồi sao chép URL M3U vào ứng dụng IPTV. [Vercel](https://nhan-iptv.vercel.app/) · [GitHub Pages](https://hotrungnhan.github.io/All-In-One-IPTV/)
+Danh sách kênh HTTP và multicast cho FPT, Viettel và VNPT/MyTV. Mở trình tạo playlist, chọn nguồn và nhóm kênh, rồi sao chép URL M3U vào ứng dụng IPTV. [Vercel](https://nhan-iptv.vercel.app/)
 
 ## Nguồn dữ liệu và ghi công
 
@@ -28,19 +28,17 @@ Bản fork này bổ sung nhóm kênh, bộ lọc và trình tạo URL udpxy. �
 
 Có thể truyền `proxy` để đặt địa chỉ udpxy và lặp tham số `group` để chọn nhiều nhóm. `group=VTV` và `group=01 VTV` cho cùng kết quả. [Ví dụ VNPT qua udpxy chỉ lấy nhóm VTV](https://nhan-iptv.vercel.app/vnpt.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022&group=01%20VTV)
 
-Các cấu hình tĩnh trên GitHub Pages có URL riêng. Để xuất bản hoặc cập nhật một cấu hình, người có quyền ghi vào kho có thể chạy workflow và nhập tên trong ô `profile`. [Ví dụ VNPT lọc VTV trên GitHub Pages](https://hotrungnhan.github.io/All-In-One-IPTV/vtv/vnpt.udp.m3u) · [Cấu hình tĩnh](profiles.json) · [Publish IPTV playlists](https://github.com/hotrungnhan/All-In-One-IPTV/actions/workflows/refresh.yml)
-
 ## Cập nhật dữ liệu
 
-Bốn tệp trong [`data/`](data/) được tạo từ các playlist upstream. Nhóm kênh được ghi trực tiếp vào `group-title` theo thứ tự từ `01 VTV` đến `16 Khác`. Cờ `tvg-tag="ads"` đánh dấu các kênh quảng cáo. [Quy tắc phân nhóm](lib/groups.js) · [Logo thay thế](lib/logo-overrides.json)
+Bốn tệp trong [`data/`](data/) được tạo từ các playlist upstream. Nhóm kênh được ghi trực tiếp vào `group-title` theo thứ tự từ `01 VTV` đến `16 Khác`. Cờ `tvg-tag="ads"` đánh dấu các kênh quảng cáo. [Quy tắc phân nhóm](scripts/groups.ts)
 
-GitHub Actions cập nhật dữ liệu và xuất bản GitHub Pages hằng ngày lúc 01:17 giờ Việt Nam. Vercel đọc các tệp M3U trên nhánh `main` và dùng bản sao đi kèm bản triển khai khi không tải được dữ liệu từ GitHub. [Workflow cập nhật](.github/workflows/refresh.yml)
+GitHub Actions chạy [`scripts/refresh.ts`](scripts/refresh.ts) hằng ngày lúc 01:17 giờ Việt Nam. Script nhập các playlist upstream và cập nhật `data/`. Vercel đọc các tệp M3U trên nhánh `main` và dùng bản sao đi kèm bản triển khai khi GitHub tạm thời không truy cập được. [Workflow cập nhật](.github/workflows/refresh.yml)
 
 ## Đóng góp
 
 ### Chạy trên máy
 
-Dự án dùng React, Vite và Tailwind CSS cho giao diện, Hono cho API. Cài Bun và Node.js 24, sau đó chạy:
+Dự án dùng Bun để chạy TypeScript, React, Vite và Tailwind CSS cho giao diện, Hono cho API. Cài Bun rồi chạy các lệnh sau.
 
 ```sh
 git clone https://github.com/hotrungnhan/All-In-One-IPTV.git
@@ -54,12 +52,11 @@ Mở `http://localhost:5173/`. Vite phục vụ giao diện và API trên cùng 
 ### Báo lỗi hoặc gửi PR
 
 - Khi mô tả lỗi, ghi rõ nhà mạng, tên kênh, ứng dụng hoặc TV đang dùng, và chế độ HTTP, multicast hay udpxy. Nếu lỗi nằm trong playlist nguồn, ghi rõ tệp upstream để người bảo trì có thể đối chiếu. [Báo lỗi nguồn HTTP](https://github.com/khanh71/All-In-One-IPTV/issues) · [Báo lỗi kho logo](https://github.com/ntd249/logochannel/issues)
-- Khi chỉnh nhóm hoặc logo, sửa quy tắc tương ứng để thay đổi được giữ lại qua lần đồng bộ tiếp theo. Ghi rõ kênh, nguồn của logo hoặc luồng phát, và danh sách đã kiểm tra. [Quy tắc phân nhóm](lib/groups.js) · [Logo thay thế](lib/logo-overrides.json)
-- Với thay đổi dữ liệu, chạy hai lệnh dưới đây để tạo lại playlist và kiểm tra diff trong `data/`. Bộ xuất bản cũng tạo các tệp dành cho GitHub Pages trong thư mục tạm.
+- Đổi logo bằng cách sửa `tvg-logo` trong tệp M3U tương ứng ở [`data/`](data/). Khi đồng bộ, script giữ giá trị logo đã lưu của kênh. Để trống `tvg-logo` để ẩn logo, hoặc xóa thuộc tính để dùng lại ảnh từ upstream. Khi thay đổi cách phân nhóm, sửa [quy tắc phân nhóm](scripts/groups.ts) và ghi rõ danh sách đã kiểm tra.
+- Sau khi sửa quy tắc phân nhóm, chạy lệnh dưới đây để cập nhật playlist rồi kiểm tra diff trong `data/`.
 
   ```sh
-  bun run build
-  node scripts/publish.js "$(mktemp -d)"
+  bun scripts/refresh.ts
   ```
 
 - Fork kho này, tạo nhánh riêng và mở PR vào nhánh `main`. Trong PR, mô tả thay đổi, ghi công các nguồn đã dùng và nêu cách kiểm tra. [Gửi pull request](https://github.com/hotrungnhan/All-In-One-IPTV/pulls)
