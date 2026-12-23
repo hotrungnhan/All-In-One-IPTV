@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>IPTV Playlist</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #eff4fa; background: #101820; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 680px; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem; }
+    h1 { font-size: clamp(2.35rem, 8vw, 3.75rem); letter-spacing: -.065em; margin: 0 0 .6rem; }
+    p { color: #bacad8; line-height: 1.6; }
+    form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 1.5rem; }
+    label { display: grid; align-content: start; gap: .45rem; font-size: .9rem; font-weight: 600; }
+    .wide { grid-column: 1 / -1; }
+    input, select, button, a.button { font: inherit; border-radius: .6rem; min-height: 2.9rem; }
+    input, select { width: 100%; padding: .65rem .8rem; background: #192632; border: 1px solid #405669; color: inherit; }
+    .result { padding: 1.2rem; background: #15212b; border: 1px solid #405669; border-radius: .9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; }
+    button, a.button { display: inline-flex; align-items: center; justify-content: center; padding: .55rem .9rem;
+      color: #10221d; background: #7de3b8; border: 0; text-decoration: none; font-weight: 700; cursor: pointer; }
+    a.button { color: #eff4fa; background: #304658; }
+    :focus-visible { outline: 2px solid #7de3b8; outline-offset: 3px; }
+    #status { min-height: 1.5rem; margin: .75rem 0 0; font-size: .85rem; }
+    @media (max-width: 420px) { form { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>IPTV Playlist</h1>
+    <p>Chọn nhà mạng và bộ lọc, rồi sao chép URL vào ứng dụng IPTV.</p>
+    <form id="filters">
+      <label>Nhà mạng
+        <select id="provider">
+          <option value="fpt">FPT</option>
+          <option value="viettel">Viettel</option>
+          <option value="vnpt">VNPT / MyTV</option>
+        </select>
+      </label>
+      <label>Địa chỉ udpxy
+        <input id="proxy" placeholder="192.168.1.1:4022" spellcheck="false" aria-describedby="proxy-help">
+        <small id="proxy-help">Để trống để dùng multicast trực tiếp.</small>
+      </label>
+      <label>Nhóm kênh
+        <select id="group"><option value="">Tất cả nhóm</option></select>
+      </label>
+      <label>Nhãn
+        <select id="tag"><option value="">Tất cả nhãn</option></select>
+      </label>
+      <label>Tìm tên kênh
+        <input id="query" type="search" placeholder="VTV1">
+      </label>
+      <label>Trạng thái
+        <select id="enabled">
+          <option value="">Đang bật</option>
+          <option value="disabled">Đã tắt</option>
+          <option value="all">Tất cả</option>
+        </select>
+      </label>
+    </form>
+    <section class="result">
+      <label for="playlist">URL playlist</label>
+      <input id="playlist" readonly>
+      <div class="actions">
+        <button id="copy" type="button">Sao chép</button>
+        <a id="download" class="button" download>Tải M3U</a>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <script type="module">
+    const byId = (id) => document.getElementById(id);
+    const status = byId('status');
+    const form = byId('filters');
+    const playlist = byId('playlist');
+    const download = byId('download');
+    let channels = [];
+
+    function fillOptions(id, values, label, names = {}) {
+      const field = byId(id);
+      const current = field.value;
+      const items = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+      field.replaceChildren(new Option(label, ''), ...items.map((value) => new Option(names[value] ?? value, value)));
+      if (items.includes(current)) field.value = current;
+    }
+
+    function updateOptions() {
+      const provider = byId('provider').value;
+      const records = channels.filter((channel) => channel.provider === provider);
+      fillOptions('group', records.map((channel) => channel.attributes['group-title']), 'Tất cả nhóm');
+      fillOptions('tag', records.flatMap((channel) => channel.tags), 'Tất cả nhãn',
+        { tv: 'Truyền hình', radio: 'Phát thanh', service: 'Dịch vụ' });
+    }
+
+    function updateUrl() {
+      const filename = byId('provider').value + '.udp.m3u';
+      const proxy = byId('proxy').value.trim();
+      const path = proxy ? encodeURIComponent(proxy) + '/' + filename : filename;
+      const url = new URL(path, location.href);
+      for (const [id, param] of [['group', 'group'], ['tag', 'tag'], ['query', 'q'], ['enabled', 'status']]) {
+        const value = byId(id).value.trim();
+        if (value) url.searchParams.set(param, value);
+      }
+      playlist.value = url.href;
+      download.href = url.href;
+      download.download = filename;
+      status.textContent = '';
+    }
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', (event) => {
+      if (event.target.id === 'provider') updateOptions();
+      updateUrl();
+    });
+    byId('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(playlist.value);
+        status.textContent = 'Đã sao chép URL.';
+      } catch {
+        playlist.select();
+        status.textContent = 'Nhấn Ctrl+C hoặc ⌘C để sao chép URL.';
+      }
+    });
+    updateUrl();
+    try {
+      const response = await fetch('channels.json');
+      if (!response.ok) throw new Error('Catalog unavailable');
+      ({ channels } = await response.json());
+      updateOptions();
+      updateUrl();
+    } catch {
+      status.textContent = 'Không tải được danh sách nhóm và nhãn.';
+    }
+  </script>
+</body>
+</html>

@@ -1,114 +1,47 @@
-# 📺 IPTV Auto-Updater (Production Ready)
+# IPTV multicast Việt Nam
 
-Hệ thống tự động thu thập, tối ưu hóa chất lượng, lọc nhiễu và sắp xếp danh sách kênh IPTV Việt Nam chất lượng cao.
-Playlist được cập nhật tự động mỗi ngày vào lúc **01:00 AM (ICT / Giờ Việt Nam)** thông qua GitHub Actions.
+| Nhà mạng | Playlist gốc | Giao thức | Tệp nguồn |
+| --- | --- | --- | --- |
+| FPT | [fpt.udp.m3u](https://raw.githubusercontent.com/hotrungnhan/All-In-One-IPTV/main/fpt.udp.m3u) | UDP | [fptudp](https://github.com/ntd249/ntdiptv/blob/main/fptudp) |
+| Viettel | [viettel.udp.m3u](https://raw.githubusercontent.com/hotrungnhan/All-In-One-IPTV/main/viettel.udp.m3u) | RTP | [viettelrtp](https://github.com/ntd249/ntdiptv/blob/main/viettelrtp) |
+| VNPT / MyTV | [vnpt.udp.m3u](https://raw.githubusercontent.com/hotrungnhan/All-In-One-IPTV/main/vnpt.udp.m3u) | RTP | [mytvrtp](https://github.com/ntd249/ntdiptv/blob/main/mytvrtp) |
 
----
+Các playlist cần kết nối mạng có quyền truy cập multicast của nhà mạng tương ứng. Hậu tố tệp được đặt đồng nhất để dễ chọn playlist.
 
-## 🔗 Link Playlist Sử Dụng
+## Tạo playlist udpxy
 
-Bạn có thể copy liên kết này để add trực tiếp vào các ứng dụng xem IPTV (như Tivimate, OTT Navigator, Perfect Player, VLC...):
+Chạy máy chủ playlist bằng Python 3.10 trở lên. Tham số dưới đây cho phép TV truy cập từ cùng mạng LAN.
 
-```
-https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/http-iptv.m3u
-```
-
----
-
-## 🛠 Cơ Chế Hoạt Động Của Hệ Thống
-
-Mã nguồn được tối ưu hóa sâu **(O(N) Complexity)** với các tính năng vượt trội:
-
-- **Bộ lọc thông minh (Deduplication & Quality Max Selection):** Nếu một kênh xuất hiện ở nhiều nguồn hoặc có nhiều luồng dữ liệu, hệ thống tự động chấm điểm kỹ thuật (Tier phân giải từ 8K/4K/FHD/HD/SD kết hợp với Bitrate) để chỉ giữ lại duy nhất luồng có chất lượng tốt nhất, dedup đồng thời theo cả tên kênh lẫn URL xuyên suốt các nguồn.
-
-- **Chuẩn hóa tvg-id theo chuẩn vnepg:** Toàn bộ tvg-id thu thập được sẽ được chuẩn hóa (viết liền, không dấu gạch ngang, tra qua bảng alias) để khớp chính xác với lịch phát sóng, đồng thời gắn cố định URL EPG (`url-tvg` / `x-tvg-url`) ngay trong header của file playlist.
-
-- **Lọc nhiễu (Noise Filtering):** Tự động loại bỏ các kênh rác, kênh trùng lặp không rõ nguồn gốc hoặc không xác định được nhóm (dựa theo danh sách từ khóa và tiền tố tvg-id/tên kênh đã biết là nhiễu).
-
-- **Phân nhóm & Sắp xếp Khoa học:**
-  - **VTV:** Sắp xếp cố định từ VTV1 đến VTV10 và các kênh khu vực (Tây Nam Bộ, Tây Nguyên).
-  - **HTV / HTVC:** Sắp xếp chuẩn theo hệ thống kênh HTV và HTVC.
-  - **Địa phương:** Gom gọn vào 1 nhóm duy nhất, tự động sắp xếp thứ tự địa lý từ Bắc vào Nam theo danh sách tỉnh/thành đầy đủ.
-  - **Quốc Phòng:** Tách riêng ANTV và QPVN thành một nhóm chuyên biệt, không bị lẫn vào nhóm địa phương.
-
----
-
-## 📋 Nguồn Dữ Liệu Thu Thập
-
-Hệ thống thu thập dữ liệu từ danh sách nguồn (`SOURCES`) được khai báo trong `update_iptv.py`. Có thể bật/tắt từng nguồn bằng cách thêm hoặc bỏ dấu `#` comment ở đầu dòng:
-
-| Vai trò | Nguồn |
-|---|---|
-| Nguồn đang hoạt động | Dropbox mirror playlist (`coban66.m3u`) |
-| Nguồn dự phòng (đã comment sẵn, có thể bật lại) | `TVPub` (GitHub), `1.org.vn/vmttv`, `vmttv.duckdns.org`, `iptv-org/iptv (vn.m3u)` |
-| EPG (Lịch phát sóng) | `epg.io.vn/epg.xml` — gắn cố định vào header playlist |
-
-> Có thể tự thêm nguồn mới bằng cách bổ sung URL playlist `.m3u`/`.m3u8` vào danh sách `SOURCES` trong file `update_iptv.py`.
-
----
-
-## 🚀 Hướng Dẫn Triển Khai
-
-### Lựa chọn 1: Chạy Tự Động Bằng GitHub Actions *(Khuyến khích)*
-
-#### Bước 1: Fork Kho Lưu Trữ
-
-Nhấn nút **Fork** ở góc trên bên phải của trang GitHub này để sao chép dự án về tài khoản của bạn.
-
-#### Bước 2: Cấp Quyền Ghi Cho GitHub Actions
-
-Mặc định GitHub Actions sẽ không có quyền commit file `http-iptv.m3u` mới lên repo của bạn. Hãy cấp quyền bằng cách:
-
-1. Vào mục **Settings** trên repo của bạn.
-2. Tìm đến **Actions → General** ở thanh menu bên trái.
-3. Cuộn xuống mục **Workflow permissions**.
-4. Chọn **Read and write permissions**.
-5. Nhấn **Save**.
-
-#### Bước 3: Kích Hoạt Và Chạy Thử Lần Đầu
-
-1. Chuyển sang tab **Actions** trên thanh công cụ của repo.
-2. Chọn workflow **Update IPTV Playlist** ở danh sách bên trái.
-3. Nhấn **Run workflow → Chọn nhánh `main` → Bấm nút Run workflow** màu xanh.
-
-Chờ khoảng 1–2 phút, hệ thống sẽ tự động tạo ra file `http-iptv.m3u` trong repo của bạn.
-Từ lúc này, cứ **1:00 AM hàng ngày** script sẽ tự chạy ngầm.
-
----
-
-### Lựa chọn 2: Chạy Thủ Công Trên Máy Tính (Local)
-
-> **Yêu cầu:** Python 3.10 trở lên.
-
-#### Bước 1: Clone mã nguồn về máy
-
-```bash
-git clone https://github.com/khanh71/All-In-One-IPTV.git
-cd All-In-One-IPTV
+```sh
+python3 playlists.py serve --bind 0.0.0.0 --port 8080
 ```
 
-#### Bước 2: Cài đặt thư viện phụ thuộc
+Mở `http://IP_MAY_CHU:8080/` để chọn nhà mạng, địa chỉ udpxy và bộ lọc. Bạn có thể tải tệp M3U hoặc dán URL trực tiếp vào ứng dụng IPTV.
 
-```bash
-pip install requests
+Ví dụ máy chạy công cụ có IP `192.168.1.10` và udpxy chạy tại `192.168.1.1:4022`.
+
+```text
+http://192.168.1.10:8080/192.168.1.1:4022/fpt.udp.m3u
+http://192.168.1.10:8080/192.168.1.1:4022/viettel.udp.m3u?group=VTV
+http://192.168.1.10:8080/192.168.1.1:4022/vnpt.udp.m3u?tag=tv&q=VTV1
+http://192.168.1.10:8080/vnpt.udp.m3u?group=VTV
 ```
 
-#### Bước 3: Khởi chạy mã nguồn
+Có thể dùng IP, tên máy hoặc IPv6 trong ngoặc vuông cho udpxy. Công cụ mặc định dùng cổng `4022` khi bỏ qua cổng. Nếu bỏ phần địa chỉ udpxy, máy chủ trả về playlist multicast. URL luồng trong playlist trỏ trực tiếp tới udpxy, với đường dẫn `/udp/` hoặc `/rtp/` theo nguồn. Máy chủ Python chỉ tạo playlist. [Tài liệu udpxy](https://github.com/pcherenkov/udpxy/blob/master/chipmunk/doc/en/udpxy.1)
 
-Do file `update_iptv.py` nằm ở thư mục gốc (theo cấu trúc của `update_iptv.yml`), hãy chạy lệnh trực tiếp từ thư mục gốc:
+| Bộ lọc | Cách dùng |
+| --- | --- |
+| `group` | Tên nhóm trong playlist. Có thể lặp để chọn nhiều nhóm. |
+| `tag` | Nhãn trong JSON như `tv`, `radio` hoặc `service`. Có thể lặp để chọn nhiều nhãn. |
+| `q` | Tìm theo tên kênh, mã EPG hoặc nhóm. Hỗ trợ tìm không dấu. |
+| `status` | `enabled` mặc định, `disabled` để xem kênh đã tắt hoặc `all` để xem tất cả. |
 
-```bash
-python update_iptv.py
+## Cập nhật dữ liệu
+
+[`channels.json`](channels.json) lưu toàn bộ bản ghi từ nguồn, phiên bản nguồn đã nhập, logo thay thế và các cờ lọc. Đặt `enabled: false` để ẩn kênh mặc định, hoặc sửa `tags` để tạo bộ lọc riêng. Máy chủ đọc JSON khi nhận yêu cầu. Khi đồng bộ, công cụ giữ các cờ của những bản ghi có cùng nhà mạng và địa chỉ luồng.
+
+```sh
+python3 playlists.py refresh
 ```
 
-Sau khi chạy xong, file `http-iptv.m3u` sẽ xuất hiện ngay tại thư mục hiện tại.
-
----
-
-## ⚖️ Tuyên Bố Miễn Trừ Trách Nhiệm
-
-Dự án này là một công cụ mã nguồn mở được viết ra nhằm mục đích **học tập, nghiên cứu** kỹ thuật xử lý luồng dữ liệu (data parsing/cleansing) và tự động hóa với Python.
-
-Chúng tôi **không sở hữu, không lưu trữ và không trực tiếp phát sóng** bất kỳ luồng truyền hình nào. Tất cả các liên kết stream (`.m3u8`) đều được thu thập tự động từ các nguồn công khai miễn phí trên Internet.
-
-Bất kỳ vấn đề nào liên quan đến bản quyền luồng phát, vui lòng liên hệ trực tiếp với các nhà cung cấp nguồn gốc được liệt kê trong mục dữ liệu.
+Lệnh trên lấy một phiên bản nhất quán từ nhánh `main` của `ntd249/ntdiptv`, cập nhật JSON và tạo lại ba playlist. GitHub Actions lên lịch đồng bộ hằng ngày lúc 01:17 giờ Việt Nam và có thể chạy thủ công từ tab Actions. Logo thay thế dùng [logochannel](https://github.com/ntd249/logochannel) và các ảnh đã được xuất bản trên [bản fork](https://github.com/hotrungnhan/logochannel) trong thời gian chờ hợp nhất upstream.
