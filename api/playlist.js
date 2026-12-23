@@ -18,6 +18,10 @@ function groupName(channel) {
   return group || 'Chưa phân nhóm';
 }
 
+function groupKey(name) {
+  return name.normalize('NFC').toLocaleLowerCase('vi');
+}
+
 async function loadCatalog() {
   try {
     const response = await fetch(catalogURL, { signal: AbortSignal.timeout(2500) });
@@ -36,12 +40,14 @@ function channelOptions(catalog) {
     const counts = new Map();
     for (const channel of catalog.channels) {
       if (channel.provider !== provider || !channel.enabled) continue;
-      const label = groupName(channel);
-      counts.set(label, (counts.get(label) ?? 0) + 1);
+      const name = groupName(channel);
+      const key = groupKey(name);
+      const item = counts.get(key) ?? { name, count: 0, default: name !== adGroup };
+      item.count += 1;
+      counts.set(key, item);
     }
-    const groups = [...counts]
-      .sort(([a], [b]) => a === adGroup ? 1 : b === adGroup ? -1 : areas.compare(a, b))
-      .map(([name, count]) => ({ name, count, default: name !== adGroup }));
+    const groups = [...counts.values()]
+      .sort((a, b) => Number(b.default) - Number(a.default) || areas.compare(a.name, b.name));
     return [provider, groups];
   }));
 }
@@ -51,7 +57,7 @@ function render(catalog, provider, proxy, groups) {
   for (const channel of catalog.channels) {
     if (channel.provider !== provider || !channel.enabled) continue;
     const group = groupName(channel);
-    if (groups.size ? !groups.has(group) : group === adGroup) continue;
+    if (groups.size ? !groups.has(groupKey(group)) : group === adGroup) continue;
     const metadata = Object.entries(channel.attributes).map(([key, value]) => ` ${key}="${value}"`).join('');
     let stream = channel.stream;
     if (proxy) {
@@ -84,7 +90,7 @@ export default async function handler(request, response) {
       return response.status(400).send('Enter a valid HTTP or HTTPS udpxy base URL.');
     }
   }
-  const groups = new Set(searchParams.getAll('group'));
+  const groups = new Set(searchParams.getAll('group').map(groupKey));
   const filename = provider === 'http' ? 'http.m3u' : `${provider}.udp.m3u`;
   response.setHeader('Content-Type', 'audio/x-mpegurl; charset=utf-8');
   const disposition = searchParams.get('download') === '1' ? 'attachment' : 'inline';
