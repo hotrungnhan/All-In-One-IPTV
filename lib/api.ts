@@ -1,7 +1,7 @@
 import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
-import { channelOptions, loadPlaylists, renderPlaylist, playlists, type Provider } from './playlist.ts';
-import { proxyBase } from './proxy.ts';
+import { channelOptions, loadPlaylists, renderPlaylist, playlists, type Provider } from './playlist.js';
+import { proxyBase } from './proxy.js';
 
 export const apiPaths = ['/api/playlist', '/playlist-options.json', ...Object.values(playlists).map((filename) => '/' + filename)];
 const app = new Hono();
