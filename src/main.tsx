@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { proxyBase } from '../lib/proxy.ts';
 import type { GroupOption, Provider } from '../lib/playlist.ts';
+import Faq from './faq.tsx';
 import './style.css';
 
 const api = location.origin;
@@ -172,6 +173,7 @@ function App() {
           <p className="mt-2 text-sm text-muted empty:hidden" id="status" role="status">{error || copyStatus}</p>
         </section>
       </div>
+      <Faq />
     </main>
   );
 }

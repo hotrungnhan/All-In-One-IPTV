@@ -23,9 +23,7 @@ const updates = await Promise.all(Object.entries(upstream).map(async ([provider,
     const previous = stream && channelKey(stream) === key ? stream : byChannel.get(key);
     const logo = previous?.attributes['tvg-logo'];
     if (logo !== undefined) channel.attributes['tvg-logo'] = logo;
-    else if (/^https?:\/\/(?:[\w-]+\.)*imgur\.com\//i.test(channel.attributes['tvg-logo'] ?? '')) {
-      delete channel.attributes['tvg-logo'];
-    }
+    else delete channel.attributes['tvg-logo'];
   }
 
   normalizeGroups(playlist);

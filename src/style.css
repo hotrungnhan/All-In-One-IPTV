@@ -47,4 +47,12 @@
   .button-primary {
     @apply border-action bg-action text-white disabled:cursor-not-allowed disabled:opacity-50;
   }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-answer a {
+    @apply font-medium text-action underline underline-offset-2;
+  }
 }

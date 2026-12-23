@@ -6,7 +6,7 @@ Danh sách kênh HTTP và multicast cho FPT, Viettel và VNPT/MyTV. Mở trình 
 
 - Cảm ơn **khanh71** đã xây dựng dự án gốc và duy trì danh sách kênh HTTP. Kho hiện tại là bản fork của dự án này và lấy danh sách HTTP từ tệp nguồn của tác giả. [khanh71/All-In-One-IPTV](https://github.com/khanh71/All-In-One-IPTV) · [Nguồn HTTP](https://github.com/khanh71/All-In-One-IPTV/blob/main/http-iptv.m3u)
 - Cảm ơn **ntd249** đã tổng hợp và chia sẻ danh sách multicast cho ba nhà mạng. FPT lấy từ `fptudp`, Viettel từ `viettelrtp`, và VNPT/MyTV từ `mytvrtp`. [ntd249/ntdiptv](https://github.com/ntd249/ntdiptv)
-- Logo ưu tiên dùng ảnh có sẵn của **ntd249**. Các ảnh bổ sung được lưu trong bản fork logo, và những thay đổi để TV có thể tải logo từ GitHub đã được gửi về upstream. [Kho logo gốc](https://github.com/ntd249/logochannel) · [Bản fork logo](https://github.com/hotrungnhan/logochannel) · [PR bổ sung logo](https://github.com/ntd249/logochannel/pull/1) · [PR cập nhật playlist](https://github.com/ntd249/ntdiptv/pull/2)
+- Logo được tải từ bản fork **hotrungnhan/logochannel**, gồm ảnh có sẵn của **ntd249** và ảnh bổ sung. Các thay đổi để TV có thể tải logo từ GitHub đã được gửi về upstream. [Kho logo gốc](https://github.com/ntd249/logochannel) · [Bản fork logo](https://github.com/hotrungnhan/logochannel) · [PR bổ sung logo](https://github.com/ntd249/logochannel/pull/1) · [PR cập nhật playlist](https://github.com/ntd249/ntdiptv/pull/2)
 
 Bản fork này bổ sung nhóm kênh, bộ lọc và trình tạo URL udpxy. Ứng dụng IPTV tải tệp M3U rồi kết nối trực tiếp tới nguồn phát hoặc udpxy của bạn.
 
@@ -52,7 +52,7 @@ Mở `http://localhost:5173/`. Vite phục vụ giao diện và API trên cùng 
 ### Báo lỗi hoặc gửi PR
 
 - Khi mô tả lỗi, ghi rõ nhà mạng, tên kênh, ứng dụng hoặc TV đang dùng, và chế độ HTTP, multicast hay udpxy. Nếu lỗi nằm trong playlist nguồn, ghi rõ tệp upstream để người bảo trì có thể đối chiếu. [Báo lỗi nguồn HTTP](https://github.com/khanh71/All-In-One-IPTV/issues) · [Báo lỗi kho logo](https://github.com/ntd249/logochannel/issues)
-- Đổi logo bằng cách sửa `tvg-logo` trong tệp M3U tương ứng ở [`data/`](data/). Khi đồng bộ, script giữ giá trị logo đã lưu của kênh. Để trống `tvg-logo` để ẩn logo, hoặc xóa thuộc tính để dùng lại ảnh từ upstream. Khi thay đổi cách phân nhóm, sửa [quy tắc phân nhóm](scripts/groups.ts) và ghi rõ danh sách đã kiểm tra.
+- Đổi logo bằng cách trỏ `tvg-logo` trong [`data/`](data/) tới ảnh ở [bản fork logo](https://github.com/hotrungnhan/logochannel). Khi đồng bộ, script giữ logo đã lưu. Kênh mới sẽ có ảnh sau khi được thêm `tvg-logo`. Khi thay đổi cách phân nhóm, sửa [quy tắc phân nhóm](scripts/groups.ts) và ghi rõ danh sách đã kiểm tra.
 - Sau khi sửa quy tắc phân nhóm, chạy lệnh dưới đây để cập nhật playlist rồi kiểm tra diff trong `data/`.
 
   ```sh
