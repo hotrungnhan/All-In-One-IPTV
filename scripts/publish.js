@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { loadPlaylists, renderPlaylist, sources } from '../lib/playlist.js';
+import { loadPlaylists, playlistDirectory, renderPlaylist, sources } from '../lib/playlist.js';
 import { proxyBase } from '../lib/proxy.js';
 
 const [destination] = process.argv.slice(2);
@@ -32,7 +32,7 @@ for (const [name, { proxy, ...filters }] of Object.entries(profiles)) {
 const profileFileContents = JSON.stringify(profiles, null, 2) + '\n';
 await writeFile(join(output, profilesFile), profileFileContents);
 if (profileFileContents !== originalProfiles) await writeFile(profilesFile, profileFileContents);
-await writePlaylists(process.cwd(), { includeAds: true });
+await writePlaylists(resolve(playlistDirectory), { includeAds: true });
 
 function requestedProfile() {
   const { IPTV_PROFILE, IPTV_PROXY, IPTV_GROUP, IPTV_TAG, IPTV_SEARCH } = process.env;

@@ -5,7 +5,7 @@
   "buildCommand": "bun run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/playlist.js": { "includeFiles": "*.m3u" }
+    "api/playlist.js": { "includeFiles": "data/*.m3u" }
   },
   "rewrites": [
     { "source": "/http.m3u", "destination": "/api/playlist?playlist=http" },

@@ -7,6 +7,7 @@ on:
       - '.github/workflows/refresh.yml'
       - 'lib/**'
       - 'scripts/**'
+      - 'data/*.m3u'
       - 'src/**'
       - 'index.html'
       - 'vite.config.js'
@@ -69,7 +70,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add profiles.json http.m3u fpt.udp.m3u viettel.udp.m3u vnpt.udp.m3u
+          git add profiles.json data/*.m3u
           if ! git diff --cached --quiet; then
             git commit -m 'chore: update published IPTV playlists'
             git push

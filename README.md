@@ -22,7 +22,7 @@ Có thể lặp tham số `group` để lấy nhiều nhóm. Ví dụ [VNPT qua 
 
 ## Dữ liệu và nhóm kênh
 
-Bốn tệp M3U ở thư mục gốc là dữ liệu nguồn của ứng dụng. Các mục được sắp xếp theo 16 nhóm, từ `01 VTV` đến `16 Khác`, và tên nhóm được ghi trực tiếp vào thuộc tính `group-title`. Ví dụ, `group=VTV` và `group=01 VTV` cho cùng kết quả. Các bản xuất mặc định trên Vercel và GitHub Pages bỏ qua bản ghi có `tvg-tag="ads"`.
+Bốn tệp M3U trong [`data/`](data/) là dữ liệu nguồn của ứng dụng. Các mục được sắp xếp theo 16 nhóm, từ `01 VTV` đến `16 Khác`, và tên nhóm được ghi trực tiếp vào thuộc tính `group-title`. Ví dụ, `group=VTV` và `group=01 VTV` cho cùng kết quả. Các bản xuất mặc định trên Vercel và GitHub Pages bỏ qua bản ghi có `tvg-tag="ads"`.
 
 GitHub Actions đọc danh sách từ nhà mạng, áp dụng [quy tắc phân nhóm](lib/groups.js) và [logo thay thế](lib/logo-overrides.json) trước khi ghi lại các tệp M3U. Vercel đọc các tệp đã phân nhóm trên nhánh `main` và dùng bản sao đi kèm bản triển khai nếu GitHub tạm thời không truy cập được.
 
@@ -37,4 +37,4 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Vite phục vụ cả giao diện và API khi chạy cục bộ. API cục bộ đọc bốn tệp M3U trong kho.
+Vite phục vụ cả giao diện và API khi chạy cục bộ. API cục bộ đọc bốn tệp M3U trong `data/`.
