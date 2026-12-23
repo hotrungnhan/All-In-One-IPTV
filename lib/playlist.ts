@@ -28,7 +28,7 @@ export type Filters = {
 
 export type GroupOption = { name: string; count: number; default: boolean };
 
-const published = 'https://raw.githubusercontent.com/hotrungnhan/All-In-One-IPTV/main';
+const published = 'https://raw.githubusercontent.com/hotrungnhan/All-In-One-IPTV/refs/heads/main';
 const extinf = /^#EXTINF:(-?\d+(?:\.\d+)?)(\s+(?:[\w-]+="[^"]*"\s*)+)?,(.*)$/;
 const attribute = /([\w-]+)="([^"]*)"/g;
 const adGroup = 'Quảng cáo';
@@ -70,7 +70,7 @@ export function parsePlaylist(contents: string, provider: string): Playlist {
 }
 
 export async function fetchM3U(url: string) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+  const response = await fetch(url, { signal: AbortSignal.timeout(5000), cache: 'no-cache' });
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   return response.text();
 }
