@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { loadPlaylists, renderPlaylist, sources } from '../lib/playlist.js';
-import { proxyBase } from '../public/proxy.js';
+import { proxyBase } from '../lib/proxy.js';
 
 const [destination] = process.argv.slice(2);
 if (!destination) throw new Error('Usage: node scripts/publish.js OUTPUT_DIRECTORY');
@@ -9,7 +9,7 @@ const output = resolve(destination);
 const profilesFile = 'profiles.json';
 const originalProfiles = await readFile(profilesFile, 'utf8');
 const profiles = JSON.parse(originalProfiles);
-const reserved = new Set([profilesFile, ...await readdir('public'), ...Object.values(sources).map(({ filename }) => filename)]);
+const reserved = new Set([profilesFile, ...await readdir('dist'), ...Object.values(sources).map(({ filename }) => filename)]);
 
 for (const [key, profile] of Object.entries({
   ...profiles,
@@ -22,9 +22,9 @@ for (const [key, profile] of Object.entries({
   profiles[key] = profile;
 }
 
-const lists = await loadPlaylists();
+const lists = await loadPlaylists({ upstream: true });
 await writePlaylists(output);
-await cp('public', output, { recursive: true });
+await cp('dist', output, { recursive: true });
 for (const [name, { proxy, ...filters }] of Object.entries(profiles)) {
   await writePlaylists(join(output, name), { ...filters, proxy: proxy ? proxyBase(proxy) : undefined });
 }
@@ -32,7 +32,7 @@ for (const [name, { proxy, ...filters }] of Object.entries(profiles)) {
 const profileFileContents = JSON.stringify(profiles, null, 2) + '\n';
 await writeFile(join(output, profilesFile), profileFileContents);
 if (profileFileContents !== originalProfiles) await writeFile(profilesFile, profileFileContents);
-await writePlaylists(process.cwd());
+await writePlaylists(process.cwd(), { includeAds: true });
 
 function requestedProfile() {
   const { IPTV_PROFILE, IPTV_PROXY, IPTV_GROUP, IPTV_TAG, IPTV_SEARCH } = process.env;

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #142135;
+  --color-muted: #526279;
+  --color-canvas: #f4f6fa;
+  --color-line: #dce4ef;
+  --color-action: #174cb5;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply min-w-0 rounded-2xl border border-line bg-white p-5 shadow-[0_9px_22px_#1b325b08] sm:p-7;
+  }
+
+  .field {
+    @apply grid gap-2 text-sm font-semibold;
+  }
+
+  .control {
+    @apply min-h-11 w-full min-w-0 rounded-lg border border-[#c9d4e4] bg-white px-3 py-2;
+  }
+
+  .checkbox {
+    @apply flex cursor-pointer items-center gap-2.5 text-sm font-semibold;
+  }
+
+  .checkbox input {
+    @apply size-4 shrink-0 accent-action;
+  }
+
+  .button {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-[#c9d4e4] px-3.5 py-2 text-sm font-bold text-action;
+  }
+
+  .button-primary {
+    @apply border-action bg-action text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}

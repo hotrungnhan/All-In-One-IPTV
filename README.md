@@ -20,8 +20,21 @@ URL M3U trả về playlist ngay khi được yêu cầu, nên ứng dụng IPTV
 
 Có thể lặp tham số `group` để lấy nhiều nhóm. Ví dụ [VNPT qua udpxy chỉ lấy nhóm VTV](https://nhan-iptv.vercel.app/vnpt.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022&group=VTV). Các URL GitHub Pages đã xuất bản như [192.168.1.1:4022/fpt.udp.m3u](https://hotrungnhan.github.io/All-In-One-IPTV/192.168.1.1:4022/fpt.udp.m3u) vẫn truy cập được.
 
-## Dữ liệu
+## Dữ liệu và nhóm kênh
 
-Vercel và GitHub Actions dùng chung bộ đọc M3U trong [lib/playlist.js](lib/playlist.js). Bộ đọc lấy playlist trực tiếp từ nguồn, áp dụng [các URL logo thay thế](lib/logo-overrides.json) và nhận diện nhóm kênh qua thông tin trong M3U. Vercel dùng các tệp M3U đã lưu trong kho khi nguồn tạm thời không tải được.
+Bốn tệp M3U ở thư mục gốc là dữ liệu nguồn của ứng dụng. Các mục được sắp xếp theo 16 nhóm, từ `01 VTV` đến `16 Khác`, và tên nhóm được ghi trực tiếp vào thuộc tính `group-title`. Ví dụ, `group=VTV` và `group=01 VTV` cho cùng kết quả. Các bản xuất mặc định trên Vercel và GitHub Pages bỏ qua bản ghi có `tvg-tag="ads"`.
+
+GitHub Actions đọc danh sách từ nhà mạng, áp dụng [quy tắc phân nhóm](lib/groups.js) và [logo thay thế](lib/logo-overrides.json) trước khi ghi lại các tệp M3U. Vercel đọc các tệp đã phân nhóm trên nhánh `main` và dùng bản sao đi kèm bản triển khai nếu GitHub tạm thời không truy cập được.
 
 GitHub Actions tạo lại các tệp M3U trong kho và xuất bản GitHub Pages lúc 01:17 giờ Việt Nam mỗi ngày. Cấu hình link tĩnh nằm trong [profiles.json](profiles.json). Có thể chạy [Publish IPTV playlists](https://github.com/hotrungnhan/All-In-One-IPTV/actions/workflows/refresh.yml) để cập nhật ngay.
+
+## Phát triển
+
+Giao diện dùng React, Vite và Tailwind CSS. Hono phục vụ API tải playlist và danh sách nhóm.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Vite phục vụ cả giao diện và API khi chạy cục bộ. API cục bộ đọc bốn tệp M3U trong kho.
