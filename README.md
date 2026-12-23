@@ -1,47 +1,27 @@
 # IPTV multicast Việt Nam
 
-| Nhà mạng | Playlist gốc | Giao thức | Tệp nguồn |
+Mở [IPTV Playlist trên GitHub Pages](https://hotrungnhan.github.io/All-In-One-IPTV/) để chọn nhà mạng và sao chép URL vào ứng dụng IPTV.
+
+| Nhà mạng | Multicast trực tiếp | Qua udpxy ở 192.168.1.1:4022 | Tệp nguồn |
 | --- | --- | --- | --- |
-| FPT | [fpt.udp.m3u](https://raw.githubusercontent.com/hotrungnhan/All-In-One-IPTV/main/fpt.udp.m3u) | UDP | [fptudp](https://github.com/ntd249/ntdiptv/blob/main/fptudp) |
-| Viettel | [viettel.udp.m3u](https://raw.githubusercontent.com/hotrungnhan/All-In-One-IPTV/main/viettel.udp.m3u) | RTP | [viettelrtp](https://github.com/ntd249/ntdiptv/blob/main/viettelrtp) |
-| VNPT / MyTV | [vnpt.udp.m3u](https://raw.githubusercontent.com/hotrungnhan/All-In-One-IPTV/main/vnpt.udp.m3u) | RTP | [mytvrtp](https://github.com/ntd249/ntdiptv/blob/main/mytvrtp) |
+| FPT | [FPT UDP](https://hotrungnhan.github.io/All-In-One-IPTV/fpt.udp.m3u) | [FPT udpxy](https://hotrungnhan.github.io/All-In-One-IPTV/192.168.1.1%3A4022/fpt.udp.m3u) | [fptudp](https://github.com/ntd249/ntdiptv/blob/main/fptudp) |
+| Viettel | [Viettel RTP](https://hotrungnhan.github.io/All-In-One-IPTV/viettel.udp.m3u) | [Viettel udpxy](https://hotrungnhan.github.io/All-In-One-IPTV/192.168.1.1%3A4022/viettel.udp.m3u) | [viettelrtp](https://github.com/ntd249/ntdiptv/blob/main/viettelrtp) |
+| VNPT / MyTV | [VNPT RTP](https://hotrungnhan.github.io/All-In-One-IPTV/vnpt.udp.m3u) | [VNPT udpxy](https://hotrungnhan.github.io/All-In-One-IPTV/192.168.1.1%3A4022/vnpt.udp.m3u) | [mytvrtp](https://github.com/ntd249/ntdiptv/blob/main/mytvrtp) |
 
-Các playlist cần kết nối mạng có quyền truy cập multicast của nhà mạng tương ứng. Hậu tố tệp được đặt đồng nhất để dễ chọn playlist.
+Ứng dụng tải tệp M3U từ GitHub Pages và kết nối đến udpxy trong mạng của bạn để xem. Multicast trực tiếp cần kết nối với mạng IPTV của nhà mạng tương ứng. Các tệp có cùng hậu tố `.udp.m3u`; địa chỉ luồng bên trong giữ giao thức UDP hoặc RTP của nguồn.
 
-## Tạo playlist udpxy
+## Xuất bản cấu hình riêng
 
-Chạy máy chủ playlist bằng Python 3.10 trở lên. Tham số dưới đây cho phép TV truy cập từ cùng mạng LAN.
+1. Mở [Publish IPTV playlists](https://github.com/hotrungnhan/All-In-One-IPTV/actions/workflows/refresh.yml) và chọn **Run workflow** trên nhánh `main`.
+2. Đặt tên cấu hình trong ô **profile**, ví dụ `phong-khach`. Nhập địa chỉ **proxy** nếu dùng udpxy. Có thể lọc thêm bằng **group**, **tag**, **search** và **status**.
+3. Khi workflow chạy xong, chọn cấu hình trên trang IPTV hoặc dán trực tiếp URL có dạng `https://hotrungnhan.github.io/All-In-One-IPTV/phong-khach/vnpt.udp.m3u`.
 
-```sh
-python3 playlists.py serve --bind 0.0.0.0 --port 8080
-```
+Các cấu hình nằm trong [profiles.json](profiles.json). Có thể dùng nhiều nhóm hoặc nhãn bằng cách sửa mảng `group` hoặc `tag` trong tệp này. Ví dụ [cấu hình VTV cho VNPT](https://hotrungnhan.github.io/All-In-One-IPTV/vtv/vnpt.udp.m3u) đã được lọc theo nhóm `VTV`.
 
-Mở `http://IP_MAY_CHU:8080/` để chọn nhà mạng, địa chỉ udpxy và bộ lọc. Bạn có thể tải tệp M3U hoặc dán URL trực tiếp vào ứng dụng IPTV.
-
-Ví dụ máy chạy công cụ có IP `192.168.1.10` và udpxy chạy tại `192.168.1.1:4022`.
-
-```text
-http://192.168.1.10:8080/192.168.1.1:4022/fpt.udp.m3u
-http://192.168.1.10:8080/192.168.1.1:4022/viettel.udp.m3u?group=VTV
-http://192.168.1.10:8080/192.168.1.1:4022/vnpt.udp.m3u?tag=tv&q=VTV1
-http://192.168.1.10:8080/vnpt.udp.m3u?group=VTV
-```
-
-Có thể dùng IP, tên máy hoặc IPv6 trong ngoặc vuông cho udpxy. Công cụ mặc định dùng cổng `4022` khi bỏ qua cổng. Nếu bỏ phần địa chỉ udpxy, máy chủ trả về playlist multicast. URL luồng trong playlist trỏ trực tiếp tới udpxy, với đường dẫn `/udp/` hoặc `/rtp/` theo nguồn. Máy chủ Python chỉ tạo playlist. [Tài liệu udpxy](https://github.com/pcherenkov/udpxy/blob/master/chipmunk/doc/en/udpxy.1)
-
-| Bộ lọc | Cách dùng |
-| --- | --- |
-| `group` | Tên nhóm trong playlist. Có thể lặp để chọn nhiều nhóm. |
-| `tag` | Nhãn trong JSON như `tv`, `radio` hoặc `service`. Có thể lặp để chọn nhiều nhãn. |
-| `q` | Tìm theo tên kênh, mã EPG hoặc nhóm. Hỗ trợ tìm không dấu. |
-| `status` | `enabled` mặc định, `disabled` để xem kênh đã tắt hoặc `all` để xem tất cả. |
+GitHub Pages phục vụ các tệp M3U đã xuất bản. Để đổi địa chỉ udpxy hoặc bộ lọc của một URL, chạy lại workflow với cùng tên cấu hình. Công cụ dùng cổng `4022` nếu không nhập cổng. [Tài liệu GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [Tài liệu udpxy](https://github.com/pcherenkov/udpxy/blob/master/chipmunk/doc/en/udpxy.1)
 
 ## Cập nhật dữ liệu
 
-[`channels.json`](channels.json) lưu toàn bộ bản ghi từ nguồn, phiên bản nguồn đã nhập, logo thay thế và các cờ lọc. Đặt `enabled: false` để ẩn kênh mặc định, hoặc sửa `tags` để tạo bộ lọc riêng. Máy chủ đọc JSON khi nhận yêu cầu. Khi đồng bộ, công cụ giữ các cờ của những bản ghi có cùng nhà mạng và địa chỉ luồng.
+[channels.json](channels.json) lưu bản ghi từ nguồn, phiên bản nguồn, logo thay thế và cờ lọc. Đặt `enabled: false` để ẩn kênh mặc định hoặc sửa `tags` để đặt nhãn riêng. Khi đồng bộ, công cụ giữ các cờ của bản ghi có cùng nhà mạng và địa chỉ luồng.
 
-```sh
-python3 playlists.py refresh
-```
-
-Lệnh trên lấy một phiên bản nhất quán từ nhánh `main` của `ntd249/ntdiptv`, cập nhật JSON và tạo lại ba playlist. GitHub Actions lên lịch đồng bộ hằng ngày lúc 01:17 giờ Việt Nam và có thể chạy thủ công từ tab Actions. Logo thay thế dùng [logochannel](https://github.com/ntd249/logochannel) và các ảnh đã được xuất bản trên [bản fork](https://github.com/hotrungnhan/logochannel) trong thời gian chờ hợp nhất upstream.
+GitHub Actions đồng bộ từ `ntd249/ntdiptv` hằng ngày lúc 01:17 giờ Việt Nam, rồi xuất bản lại tất cả cấu hình. Nhấn **Run workflow** và để trống **profile** để đồng bộ ngay. Các logo dùng [logochannel](https://github.com/ntd249/logochannel) và các ảnh trên [bản fork](https://github.com/hotrungnhan/logochannel) trong thời gian chờ hợp nhất upstream.

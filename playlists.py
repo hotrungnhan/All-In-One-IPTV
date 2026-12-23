@@ -1,16 +1,17 @@
-"""Refresh the IPTV catalog or serve filtered multicast and udpxy playlists."""
+"""Refresh the IPTV catalog and publish filtered playlists to GitHub Pages."""
 import argparse
 import ipaddress
 import json
 import re
 import unicodedata
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from shutil import copyfile
+from urllib.parse import urlsplit
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / "channels.json"
+PROFILES = ROOT / "profiles.json"
 UPSTREAM = "ntd249/ntdiptv"
 SOURCES = {
     "fpt": "fptudp",
@@ -23,6 +24,7 @@ ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 IPV4 = r"[0-9.]+"
 MULTICAST = re.compile(rf"(udp|rtp)://(?:(?P<source>{IPV4})?@)?(?P<group>{IPV4}):(?P<port>[0-9]+)")
 HOST = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?")
+PROFILE_PATH = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,79}")
 GROUP_TAGS = {
     "FPT Service": "service",
     "FPT Advertisement": "service",
@@ -118,8 +120,7 @@ def refresh():
                 row["enabled"], row["tags"] = previous["enabled"], previous["tags"]
         catalog["channels"].extend(channels)
         print(f"{provider}: {len(channels)} entries")
-    for filename, provider in FILENAMES.items():
-        write_file(ROOT / filename, render(catalog, provider, None, {}))
+    write_playlists(catalog, ROOT)
     write_file(CATALOG, json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
 
 
@@ -175,62 +176,76 @@ def render(catalog, provider, proxy, filters):
     return "\n".join(lines) + "\n"
 
 
-class PlaylistHandler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.respond(send_body=True)
+def write_playlists(catalog, directory, proxy=None, filters=None):
+    directory.mkdir(parents=True, exist_ok=True)
+    for filename, provider in FILENAMES.items():
+        write_file(directory / filename, render(catalog, provider, proxy, filters or {}))
 
-    def do_HEAD(self):
-        self.respond(send_body=False)
 
-    def respond(self, send_body):
-        filename = None
-        try:
-            url = urlsplit(self.path)
-            path = unquote(url.path)
-            if path == "/":
-                body = (ROOT / "index.html").read_bytes()
-                content_type = "text/html; charset=utf-8"
-            elif path == "/channels.json":
-                body = CATALOG.read_bytes()
-                content_type = "application/json; charset=utf-8"
-            else:
-                parts = path.removeprefix("/").split("/")
-                if len(parts) not in {1, 2} or parts[-1] not in FILENAMES:
-                    self.send_error(404)
-                    return
-                proxy = proxy_origin(parts[0]) if len(parts) == 2 else None
-                filename = parts[-1]
-                filters = parse_qs(url.query, max_num_fields=32)
-                body = render(read_catalog(), FILENAMES[filename], proxy, filters).encode("utf-8")
-                content_type = "audio/x-mpegurl; charset=utf-8"
-        except ValueError as error:
-            self.send_error(400, str(error))
-            return
-        self.send_response(200)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-cache")
-        if filename:
-            self.send_header("Content-Disposition", f'inline; filename="{filename}"')
-        self.end_headers()
-        if send_body:
-            self.wfile.write(body)
+def read_profiles():
+    return json.loads(PROFILES.read_text(encoding="utf-8"))
+
+
+def profile_path(name):
+    if not PROFILE_PATH.fullmatch(name) or name in {"index.html", "profiles.json", "channels.json", *FILENAMES}:
+        raise ValueError(f"Invalid profile name: {name!r}")
+    return name
+
+
+def save_profile(options):
+    name = profile_path(options.name)
+    address = options.proxy.strip()
+    if address:
+        proxy_origin(address)
+    profile = {"proxy": address}
+    if options.group:
+        profile["group"] = options.group
+    if options.tag:
+        profile["tag"] = options.tag
+    if options.q:
+        profile["q"] = options.q
+    if options.status != "enabled":
+        profile["status"] = options.status
+    profiles = read_profiles()
+    profiles[name] = profile
+    write_file(PROFILES, json.dumps(profiles, ensure_ascii=False, indent=2) + "\n")
+
+
+def publish(output):
+    catalog = read_catalog()
+    profiles = read_profiles()
+    write_playlists(catalog, output)
+    for name, profile in profiles.items():
+        address = profile.get("proxy")
+        proxy = proxy_origin(address) if address else None
+        filters = {key: profile[key] for key in ("group", "tag") if key in profile}
+        filters.update({key: [profile[key]] for key in ("q", "status") if key in profile})
+        write_playlists(catalog, output / profile_path(name), proxy, filters)
+    for artifact in ("index.html", "profiles.json", "channels.json"):
+        copyfile(ROOT / artifact, output / artifact)
+    write_playlists(catalog, ROOT)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("refresh", help="Sync the latest upstream playlists and regenerate the catalog.")
-    serve = commands.add_parser("serve", help="Serve the playlist form and M3U endpoints.")
-    serve.add_argument("--bind", default="127.0.0.1")
-    serve.add_argument("--port", type=int, default=8080)
+    pages = commands.add_parser("publish", help="Build the GitHub Pages artifact.")
+    pages.add_argument("output", type=Path)
+    profile = commands.add_parser("profile", help="Save a playlist profile for the next publication.")
+    profile.add_argument("name")
+    profile.add_argument("--proxy", default="")
+    profile.add_argument("--group", action="append")
+    profile.add_argument("--tag", action="append")
+    profile.add_argument("--q")
+    profile.add_argument("--status", choices=["enabled", "disabled", "all"], default="enabled")
     options = parser.parse_args()
     if options.command == "refresh":
         refresh()
-        return
-    with ThreadingHTTPServer((options.bind, options.port), PlaylistHandler) as server:
-        print(f"Playlist server listening at http://{options.bind}:{server.server_port}", flush=True)
-        server.serve_forever()
+    elif options.command == "profile":
+        save_profile(options)
+    else:
+        publish(options.output)
 
 
 if __name__ == "__main__":

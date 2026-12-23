@@ -1,29 +1,96 @@
-name: Refresh multicast playlists
+name: Publish IPTV playlists
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh.yml'
+      - 'channels.json'
+      - 'index.html'
+      - 'playlists.py'
+      - 'profiles.json'
   schedule:
     - cron: '17 18 * * *'
   workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Tên cho URL playlist. Để trống để cập nhật các playlist hiện có.'
+        type: string
+      proxy:
+        description: 'Địa chỉ udpxy, ví dụ 192.168.1.1:4022. Để trống để dùng multicast.'
+        type: string
+      group:
+        description: 'Tên nhóm kênh, ví dụ VTV.'
+        type: string
+      tag:
+        description: 'Nhãn, ví dụ tv, radio hoặc service.'
+        type: string
+      search:
+        description: 'Tìm theo tên kênh, mã EPG hoặc nhóm.'
+        type: string
+      status:
+        description: 'Trạng thái kênh.'
+        type: choice
+        options: [enabled, disabled, all]
+        default: enabled
 
 permissions:
-  contents: write
+  contents: read
 
-concurrency: refresh-multicast-playlists
+concurrency: publish-iptv-pages
 
 jobs:
-  refresh:
+  build:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
       - name: Refresh JSON and M3U
+        if: github.event_name != 'push'
         run: python3 playlists.py refresh
+      - name: Save requested playlist profile
+        if: github.event_name == 'workflow_dispatch' && inputs.profile != ''
+        env:
+          PROFILE: ${{ inputs.profile }}
+          PROXY: ${{ inputs.proxy }}
+          GROUP: ${{ inputs.group }}
+          TAG: ${{ inputs.tag }}
+          SEARCH: ${{ inputs.search }}
+          STATUS: ${{ inputs.status }}
+        run: |
+          arguments=(--proxy="$PROXY" --q="$SEARCH" --status="$STATUS")
+          if [[ -n "$GROUP" ]]; then arguments+=(--group="$GROUP"); fi
+          if [[ -n "$TAG" ]]; then arguments+=(--tag="$TAG"); fi
+          python3 playlists.py profile "${arguments[@]}" -- "$PROFILE"
+      - name: Build Pages files
+        run: python3 playlists.py publish "$RUNNER_TEMP/iptv-pages"
       - name: Commit changes
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add channels.json fpt.udp.m3u viettel.udp.m3u vnpt.udp.m3u
+          git add channels.json profiles.json fpt.udp.m3u viettel.udp.m3u vnpt.udp.m3u
           if ! git diff --cached --quiet; then
-            git commit -m 'chore: refresh multicast playlists'
+            git commit -m 'chore: update published IPTV playlists'
             git push
           fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/iptv-pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

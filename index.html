@@ -14,7 +14,6 @@
     p { color: #bacad8; line-height: 1.6; }
     form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 1.5rem; }
     label { display: grid; align-content: start; gap: .45rem; font-size: .9rem; font-weight: 600; }
-    .wide { grid-column: 1 / -1; }
     input, select, button, a.button { font: inherit; border-radius: .6rem; min-height: 2.9rem; }
     input, select { width: 100%; padding: .65rem .8rem; background: #192632; border: 1px solid #405669; color: inherit; }
     .result { padding: 1.2rem; background: #15212b; border: 1px solid #405669; border-radius: .9rem; }
@@ -24,14 +23,15 @@
     a.button { color: #eff4fa; background: #304658; }
     :focus-visible { outline: 2px solid #7de3b8; outline-offset: 3px; }
     #status { min-height: 1.5rem; margin: .75rem 0 0; font-size: .85rem; }
+    .manage { color: #9cedcb; text-underline-offset: .2em; }
     @media (max-width: 420px) { form { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
   <main>
     <h1>IPTV Playlist</h1>
-    <p>Chọn nhà mạng và bộ lọc, rồi sao chép URL vào ứng dụng IPTV.</p>
-    <form id="filters">
+    <p>Chọn nhà mạng và cấu hình, rồi dán URL vào ứng dụng IPTV.</p>
+    <form id="links">
       <label>Nhà mạng
         <select id="provider">
           <option value="fpt">FPT</option>
@@ -39,81 +39,42 @@
           <option value="vnpt">VNPT / MyTV</option>
         </select>
       </label>
-      <label>Địa chỉ udpxy
-        <input id="proxy" placeholder="192.168.1.1:4022" spellcheck="false" aria-describedby="proxy-help">
-        <small id="proxy-help">Để trống để dùng multicast trực tiếp.</small>
-      </label>
-      <label>Nhóm kênh
-        <select id="group"><option value="">Tất cả nhóm</option></select>
-      </label>
-      <label>Nhãn
-        <select id="tag"><option value="">Tất cả nhãn</option></select>
-      </label>
-      <label>Tìm tên kênh
-        <input id="query" type="search" placeholder="VTV1">
-      </label>
-      <label>Trạng thái
-        <select id="enabled">
-          <option value="">Đang bật</option>
-          <option value="disabled">Đã tắt</option>
-          <option value="all">Tất cả</option>
-        </select>
+      <label>Cấu hình playlist
+        <select id="profile"><option value="">Multicast trực tiếp</option></select>
       </label>
     </form>
     <section class="result">
       <label for="playlist">URL playlist</label>
       <input id="playlist" readonly>
       <div class="actions">
-        <button id="copy" type="button">Sao chép</button>
+        <button id="copy" type="button">Sao chép URL</button>
         <a id="download" class="button" download>Tải M3U</a>
       </div>
       <p id="status" role="status"></p>
     </section>
+    <p><a class="manage" href="https://github.com/hotrungnhan/All-In-One-IPTV/actions/workflows/refresh.yml">Xuất bản cấu hình mới bằng GitHub Actions</a></p>
   </main>
   <script type="module">
     const byId = (id) => document.getElementById(id);
     const status = byId('status');
-    const form = byId('filters');
+    const provider = byId('provider');
+    const profile = byId('profile');
     const playlist = byId('playlist');
     const download = byId('download');
-    let channels = [];
-
-    function fillOptions(id, values, label, names = {}) {
-      const field = byId(id);
-      const current = field.value;
-      const items = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
-      field.replaceChildren(new Option(label, ''), ...items.map((value) => new Option(names[value] ?? value, value)));
-      if (items.includes(current)) field.value = current;
-    }
-
-    function updateOptions() {
-      const provider = byId('provider').value;
-      const records = channels.filter((channel) => channel.provider === provider);
-      fillOptions('group', records.map((channel) => channel.attributes['group-title']), 'Tất cả nhóm');
-      fillOptions('tag', records.flatMap((channel) => channel.tags), 'Tất cả nhãn',
-        { tv: 'Truyền hình', radio: 'Phát thanh', service: 'Dịch vụ' });
-    }
 
     function updateUrl() {
-      const filename = byId('provider').value + '.udp.m3u';
-      const proxy = byId('proxy').value.trim();
-      const path = proxy ? encodeURIComponent(proxy) + '/' + filename : filename;
-      const url = new URL(path, location.href);
-      for (const [id, param] of [['group', 'group'], ['tag', 'tag'], ['query', 'q'], ['enabled', 'status']]) {
-        const value = byId(id).value.trim();
-        if (value) url.searchParams.set(param, value);
-      }
+      const filename = provider.value + '.udp.m3u';
+      const directory = profile.value ? encodeURIComponent(profile.value) + '/' : '';
+      const url = new URL('./' + directory + filename, location.href);
       playlist.value = url.href;
       download.href = url.href;
       download.download = filename;
       status.textContent = '';
     }
 
-    form.addEventListener('submit', (event) => event.preventDefault());
-    form.addEventListener('input', (event) => {
-      if (event.target.id === 'provider') updateOptions();
-      updateUrl();
-    });
+    byId('links').addEventListener('submit', (event) => event.preventDefault());
+    provider.addEventListener('change', updateUrl);
+    profile.addEventListener('change', updateUrl);
     byId('copy').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(playlist.value);
@@ -125,13 +86,21 @@
     });
     updateUrl();
     try {
-      const response = await fetch('channels.json');
-      if (!response.ok) throw new Error('Catalog unavailable');
-      ({ channels } = await response.json());
-      updateOptions();
+      const response = await fetch('profiles.json');
+      if (!response.ok) throw new Error('Profiles unavailable');
+      const profiles = await response.json();
+      for (const [name, settings] of Object.entries(profiles)) {
+        const parts = [name];
+        if (settings.proxy && settings.proxy !== name) parts.push(settings.proxy);
+        if (settings.group?.length) parts.push(settings.group.join(', '));
+        if (settings.tag?.length) parts.push(settings.tag.join(', '));
+        if (settings.q) parts.push(settings.q);
+        profile.append(new Option(parts.join(' · '), name));
+      }
+      if (profiles['192.168.1.1:4022']) profile.value = '192.168.1.1:4022';
       updateUrl();
     } catch {
-      status.textContent = 'Không tải được danh sách nhóm và nhãn.';
+      status.textContent = 'Không tải được cấu hình udpxy. URL multicast vẫn dùng được.';
     }
   </script>
 </body>
