@@ -13,12 +13,13 @@ ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / "channels.json"
 PROFILES = ROOT / "profiles.json"
 UPSTREAM = "ntd249/ntdiptv"
+HTTP_UPSTREAM = "khanh71/All-In-One-IPTV"
 SOURCES = {
     "fpt": "fptudp",
     "viettel": "viettelrtp",
     "vnpt": "mytvrtp",
 }
-FILENAMES = {f"{provider}.udp.m3u": provider for provider in SOURCES}
+FILENAMES = {f"{provider}.udp.m3u": provider for provider in SOURCES} | {"http.m3u": "http"}
 EXTINF = re.compile(r'#EXTINF:(-?\d+(?:\.\d+)?)(\s+(?:[\w-]+="[^"]*"\s*)+)?,(.*)')
 ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 IPV4 = r"[0-9.]+"
@@ -26,6 +27,7 @@ MULTICAST = re.compile(rf"(udp|rtp)://(?:(?P<source>{IPV4})?@)?(?P<group>{IPV4})
 HOST = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?")
 PROFILE_PATH = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,79}")
 GROUP_TAGS = {
+    "FPT Advertisement": "ads",
     "FPT Service": "service",
     "FPT Advertisement": "service",
     "MyTV Service": "service",
@@ -61,24 +63,30 @@ def parse_source(playlist, provider, logo_overrides):
                 attributes["tvg-logo"] = logo_overrides.get(logo, logo)
                 host = urlsplit(attributes["tvg-logo"]).hostname or ""
                 if host == "imgur.com" or host.endswith(".imgur.com"):
-                    print(f"{provider}: missing GitHub logo for {name} ({logo})")
+                    if provider != "http":
+                        print(f"{provider}: missing GitHub logo for {name} ({logo})")
                     attributes["tvg-logo"] = ""
             pending = (duration, attributes, name)
         elif line and not line.startswith("#"):
-            stream = MULTICAST.fullmatch(line)
-            if not (
-                pending
-                and stream
-                and ipaddress.IPv4Address(stream["group"]).is_multicast
-                and 1 <= int(stream["port"]) <= 65535
-            ):
-                raise ValueError(f"{provider}: invalid multicast stream {line!r}")
-            if stream["source"]:
-                ipaddress.IPv4Address(stream["source"])
+            if not pending:
+                raise ValueError(f"{provider}: stream without #EXTINF {line!r}")
+            if provider == "http":
+                url = urlsplit(line)
+                if url.scheme not in {"http", "https"} or not url.hostname:
+                    raise ValueError(f"{provider}: invalid HTTP stream {line!r}")
+            else:
+                stream = MULTICAST.fullmatch(line)
+                if not (stream and ipaddress.IPv4Address(stream["group"]).is_multicast
+                        and 1 <= int(stream["port"]) <= 65535):
+                    raise ValueError(f"{provider}: invalid multicast stream {line!r}")
+                if stream["source"]:
+                    ipaddress.IPv4Address(stream["source"])
             duration, attributes, name = pending
             tag = GROUP_TAGS.get(attributes.get("group-title"), "tv")
             if name.startswith("("):
                 tag = "service"
+            if name.casefold() == "mytv promo":
+                tag = "ads"
             channels.append({
                 "provider": provider,
                 "stream": line,
@@ -117,9 +125,33 @@ def refresh():
         for row in channels:
             previous = existing.get((provider, row["stream"]))
             if previous:
+                source_ads = "ads" in row["tags"]
                 row["enabled"], row["tags"] = previous["enabled"], previous["tags"]
+                if source_ads and "ads" not in row["tags"]:
+                    row["tags"] = [*row["tags"], "ads"]
         catalog["channels"].extend(channels)
         print(f"{provider}: {len(channels)} entries")
+    http_revision = json.loads(download(f"https://api.github.com/repos/{HTTP_UPSTREAM}/commits/main"))["sha"]
+    http_source = download(f"https://raw.githubusercontent.com/{HTTP_UPSTREAM}/{http_revision}/http-iptv.m3u")
+    header, channels = parse_source(http_source, "http", catalog["logo_overrides"])
+    catalog["http_source_commit"] = http_revision
+    catalog["headers"]["http"] = header
+    logos = {
+        row["attributes"]["tvg-id"]: row["attributes"]["tvg-logo"]
+        for row in catalog["channels"]
+        if row["attributes"].get("tvg-id") and row["attributes"].get("tvg-logo")
+    }
+    for row in channels:
+        previous = existing.get(("http", row["stream"]))
+        if previous:
+            row["enabled"], row["tags"] = previous["enabled"], previous["tags"]
+        attributes = row["attributes"]
+        channel_id = attributes.get("tvg-id", "")
+        logo = logos.get(channel_id) or logos.get(channel_id.removesuffix("hd"))
+        if logo:
+            attributes["tvg-logo"] = logo
+    catalog["channels"].extend(channels)
+    print(f"http: {len(channels)} entries")
     write_playlists(catalog, ROOT)
     write_file(CATALOG, json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
 
@@ -161,7 +193,9 @@ def render(catalog, provider, proxy, filters):
             continue
         attributes = row["attributes"]
         group = attributes.get("group-title", "")
-        if groups and normalize(group) not in groups:
+        ads = "ads" in row["tags"]
+        filter_group = "Quảng cáo" if ads else group or "Chưa phân nhóm"
+        if (groups and normalize(filter_group) not in groups) or (ads and not groups):
             continue
         if tags and tags.isdisjoint(row["tags"]):
             continue
@@ -169,7 +203,7 @@ def render(catalog, provider, proxy, filters):
             continue
         metadata = "".join(f' {key}="{value}"' for key, value in attributes.items())
         stream = row["stream"]
-        if proxy:
+        if proxy and provider != "http":
             protocol, endpoint = stream.split("://", 1)
             stream = f"{proxy}/{protocol}/{endpoint.removeprefix('@')}"
         lines.extend((f'#EXTINF:{row["duration"]}{metadata},{row["name"]}', stream))
@@ -221,8 +255,10 @@ def publish(output):
         filters = {key: profile[key] for key in ("group", "tag") if key in profile}
         filters.update({key: [profile[key]] for key in ("q", "status") if key in profile})
         write_playlists(catalog, output / profile_path(name), proxy, filters)
-    for artifact in ("index.html", "profiles.json", "channels.json"):
+    for artifact in ("profiles.json", "channels.json"):
         copyfile(ROOT / artifact, output / artifact)
+    for artifact in (ROOT / "public").iterdir():
+        copyfile(artifact, output / artifact.name)
     write_playlists(catalog, ROOT)
 
 

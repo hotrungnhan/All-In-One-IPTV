@@ -697,12 +697,6 @@ rtp://@232.84.1.239:10302
 rtp://@232.84.2.56:10546
 #EXTINF:0 tvg-id="" group-title="MyTV Service" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/Marriott_Bonvoy.png",Marriott Bonvoy
 rtp://@232.84.1.159:10422
-#EXTINF:0 tvg-id="" group-title="MyTV Service" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/MyTV.png",MyTV Promo
-rtp://@232.84.3.195:11092
-#EXTINF:0 tvg-id="" group-title="MyTV Service" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/MyTV.png",MyTV Promo
-rtp://@232.84.1.238:10296
-#EXTINF:0 tvg-id="" group-title="MyTV Service" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/MyTV.png",MyTV Promo
-rtp://@232.84.1.4:7998
 #EXTINF:0 tvg-id="" group-title="Mua Sắm" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/BTV6.png",BTV6
 rtp://@232.84.2.197:10966
 #EXTINF:0 tvg-id="" group-title="" tvg-logo="",(MyTV Infocard)

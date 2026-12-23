@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/http.m3u", "destination": "/api/playlist?playlist=http" },
+    { "source": "/fpt.udp.m3u", "destination": "/api/playlist?playlist=fpt" },
+    { "source": "/viettel.udp.m3u", "destination": "/api/playlist?playlist=viettel" },
+    { "source": "/vnpt.udp.m3u", "destination": "/api/playlist?playlist=vnpt" },
+    { "source": "/playlist-options.json", "destination": "/api/playlist?playlist=options" }
+  ]
+}

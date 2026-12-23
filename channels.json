@@ -141,7 +141,8 @@
   "headers": {
     "fpt": "#EXTM3U url-tvg=\"https://epg.io.vn/epgc.xml\"",
     "viettel": "#EXTM3U url-tvg=\"https://epg.io.vn/epgc.xml\"",
-    "vnpt": "#EXTM3U url-tvg=\"https://epg.io.vn/epgc.xml\""
+    "vnpt": "#EXTM3U url-tvg=\"https://epg.io.vn/epgc.xml\"",
+    "http": "#EXTM3U url-tvg=\"https://epg.io.vn/epg.xml\""
   },
   "channels": [
     {
@@ -10478,7 +10479,8 @@
       },
       "enabled": true,
       "tags": [
-        "service"
+        "service",
+        "ads"
       ]
     },
     {
@@ -10493,7 +10495,8 @@
       },
       "enabled": true,
       "tags": [
-        "service"
+        "service",
+        "ads"
       ]
     },
     {
@@ -10508,7 +10511,8 @@
       },
       "enabled": true,
       "tags": [
-        "service"
+        "service",
+        "ads"
       ]
     },
     {
@@ -10570,6 +10574,1147 @@
       "tags": [
         "service"
       ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8",
+      "name": "VTV1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv1hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV1.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv2/master.m3u8",
+      "name": "VTV2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv2hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV2.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv3/master.m3u8",
+      "name": "VTV3",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv3hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV3.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv4/master.m3u8",
+      "name": "VTV4",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv4hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV4.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=110",
+      "name": "VTV5",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv5hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV5.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tnb/master.m3u8",
+      "name": "VTV5 Tây Nam Bộ",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv5hdtnb",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV5_TNB.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tn/master.m3u8",
+      "name": "VTV5 Tây Nguyên",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv5hdtn",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV5_TN.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/master.m3u8",
+      "name": "VTV6",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv6hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV6.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/master.m3u8",
+      "name": "VTV7",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv7hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV7.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv8/master.m3u8",
+      "name": "VTV8",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv8hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV8.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8",
+      "name": "VTV9",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv9hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV9.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv10/master.m3u8",
+      "name": "VTV10",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vtv10hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/VTV10.png",
+        "group-title": "VTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=190",
+      "name": "HTV1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htv1hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTV1.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=191",
+      "name": "HTV2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htv2hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTV2_VieChannel.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=192",
+      "name": "HTV3",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htv3hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTV3.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=9",
+      "name": "HTV4",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htv4hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/HTV4.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=151",
+      "name": "HTV5",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htv5",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/HTV5_BChannel.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=193",
+      "name": "HTV7",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htv7hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTV7.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgoliveapp1-aws-plus-tn.vtvdigital.vn/aws-dp/hcmtv/playlist.m3u8",
+      "name": "HTV9",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htv9hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTV9.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vmttv.dpdns.org/tv360/?id=htv-the-thao",
+      "name": "HTVC Thể Thao",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htvthethaohd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTV_TheThao.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=133",
+      "name": "HTVC Du Lịch",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htvcdulichhd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTVC_DuLich.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=11",
+      "name": "HTVC Gia Đình",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htvcgiadinhhd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTVC_GiaDinh.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=15",
+      "name": "HTVC Phim",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htvcphimhd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTVC_Phim.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=12",
+      "name": "HTVC Phụ Nữ",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htvcphunuhd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTVC_PhuNu.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=13",
+      "name": "HTVC Thuần Việt",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htvcthuanviethd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTVC_ThuanViet.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=132",
+      "name": "HTVC+",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "htvcplushd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HTVC_Plus.png",
+        "group-title": "HTV"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://streaming.tuyenquangtv.vn/channel/tuyenquang/playlist.m3u8",
+      "name": "Tuyên Quang",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "tuyenquang",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/TTV_TuyenQuang.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://luuchieu.truyenhinhso.vn/media/live/FEC4E26FBD78CE924E91BC03/index.m3u8",
+      "name": "Cao Bằng",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "caobang",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/CRTV_CaoBang.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://stream.langsontv.vn/live/285c78da0c246524c90917842f8de03bd21/chunklist.m3u8",
+      "name": "Lạng Sơn",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "langson",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/LSTV_LangSon.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://streaming.thainguyentv.vn/hls/livestream.m3u8",
+      "name": "Thái Nguyên",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "thainguyen",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/TN_ThaiNguyen.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://cdn.baoquangninh.vn/live/285f5e4256ea38d48eebdc6175909c847fe/chunklist.m3u8",
+      "name": "Quảng Ninh 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "quangninh1",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/QTV1_QuangNinh.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.baoquangninh.vn/qtvlive/tv3live.m3u8",
+      "name": "Quảng Ninh 3",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "quangninh3",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/QTV3_QuangNinh.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://live-hq.evgcdn.net/live/285f5f227e988ab4445a2138091d3d62e8d/chunklist.m3u8",
+      "name": "Bắc Ninh",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "bacninh",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/BTV_BacNinh.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.baolaocai.vn/channel2/stream.m3u8",
+      "name": "Lào Cai",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "laocai",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/THLC_LaoCai.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://luuchieu.truyenhinhso.vn/media/live/CE1E70274C63655E3F35FE4E/index.m3u8",
+      "name": "Phú Thọ",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "phutho",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/PTV_PhuTho.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://luuchieu.truyenhinhso.vn/media/live/D8F673B9DBBAECC4D440A0B4/index.m3u8",
+      "name": "Hà Nội 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "hanoi1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/H1_HaNoi.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://luuchieu.truyenhinhso.vn/media/live/1FCC257A30175B8AC7BC4B3F/index.m3u8",
+      "name": "Hà Nội 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "hanoi2",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/H2_HaNoi.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://cdn.sonlatv.vn/live/28595222e707a364251b8724717894baa46/chunklist.m3u8",
+      "name": "Sơn La",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "sonla",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/STV_SonLa.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://123.31.36.68/live.m3u8?c=vstv362&q=sd&type=tv&location=NA&pkg=pkg11.hni",
+      "name": "Điện Biên",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "dienbien",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/DTV_DienBien.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://luuchieu.truyenhinhso.vn/media/live/AF157BFA0E9FE004C61AD76E/index.m3u8",
+      "name": "Lai Châu",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "laichau",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/LTV_LaiChau.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://luuchieu.truyenhinhso.vn/media/live/92B1DFD1EC042E0358662585/index.m3u8",
+      "name": "Hải Phòng",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "haiphong",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/THP_HaiPhong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://live-hq.evgcdn.net/live/28548ca35823d41426d8b3da7ed82bdab13/chunklist.m3u8",
+      "name": "Hải Phòng 3",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "haiphong3",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/THP3_HaiPhong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://live-hq.evgcdn.net/live/285f5449d7d7d2946e0bd2d54b7e60f25a4/chunklist.m3u8",
+      "name": "Hưng Yên",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "hungyen",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HY_HungYen.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.mediatech.vn/live/28597f8fd7ea5064d0f84ab00b3699dfd86/playlist.m3u8",
+      "name": "Ninh Bình",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "ninhbinh",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/NBTV_NinhBinh.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://123.31.36.68/live.m3u8?c=vstv525&q=sd&type=tv&location=NA&pkg=pkg12.hni",
+      "name": "Thanh Hóa",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "thanhhoa",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/TTV_ThanhHoa.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.mediatech.vn/live/2859591eef2e92249b682db021f4247c364/playlist.m3u8",
+      "name": "Nghệ An",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "nghean",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/NaTV_NgheAn.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://ott3.nethubtv.vn/live/hatinhtv/chunklist_2.m3u8",
+      "name": "Hà Tĩnh",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "hatinh",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/BHTTV_BaoHaTinhTV.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://tructuyen.baoquangtri.vn:5443/LiveApp/streams/20VcR6dL2B9Krwob13486956694488871.m3u8",
+      "name": "Quảng Trị",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "quangtri",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/QTTV_QuangTri.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.huetv.com.vn/TRT-Online/playlist.m3u8",
+      "name": "Huế",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "hue",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/HueTV_Hue.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://live-hq.evgcdn.net/live/285b59a111d76974225a8e3004bfc31a509/playlist.m3u8",
+      "name": "Đà Nẵng 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "danang1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/DNRT1_DaNang.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://live-hq.evgcdn.net/live/2859145290d0d7947ef88b6240123b62474/playlist.m3u8",
+      "name": "Đà Nẵng 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "danang2",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/DNRT2_DaNang.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.mediatech.vn/live/285aaa79b4b265a457d81bb72bc32e2c114/playlist.m3u8",
+      "name": "Quảng Ngãi 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "quangngai",
+        "tvg-logo": "https://i.postimg.cc/pdnCmw7y/QNg-TV1.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://ott3.nethubtv.vn/live/bentretv/chunklist_2.m3u8",
+      "name": "Quảng Ngãi 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "quangngai2",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/QNgTV2_QuangNgai.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://cdnbaokhanhhoa.com/live/1332e3a79e27_std.m3u8",
+      "name": "Khánh Hòa",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "khanhhoa",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/KTV_KhanhHoa.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://cdnbaokhanhhoa.com/live/90405a889081_std.m3u8",
+      "name": "Khánh Hòa 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "khanhhoa1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/KTV1_KhanhHoa.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://tv.gialaitv.vn/tv.m3u8",
+      "name": "Gia Lai",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "gialai",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/GTV_GiaLai.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://cdn.drt.vn/live/285a27750861b964c27af22091662a74f2f/playlist.m3u8",
+      "name": "Đắk Lắk",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "daklak",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/DRT_DakLak.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://luuchieu.truyenhinhso.vn/media/live/60142775E3B8083AB9D76E29/index.m3u8",
+      "name": "Lâm Đồng 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "lamdong1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/LTV1_LamDong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "http://luuchieu.truyenhinhso.vn/media/live/5609ACBAE41E5281B3F67282/index.m3u8",
+      "name": "Lâm Đồng 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "lamdong2",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/LTV2_LamDong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.mediatech.vn/live/2851dc2c9af68834814a89e61db0faee561/playlist.m3u8",
+      "name": "Tây Ninh",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "tayninh1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/TN_TayNinh.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://luuchieu.truyenhinhso.vn/media/live/6910E4E4CB9096DAFF1E917C/index.m3u8",
+      "name": "Đồng Nai 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "dongnai1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/DNNRTV1_DongNai.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://luuchieu.truyenhinhso.vn/media/live/12935D096941E2BA0ABCCF41/index.m3u8",
+      "name": "Đồng Nai 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "dongnai2",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/DNNRTV2_DongNai.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://618b88f69e53b.streamlock.net/THDT/thdttv/playlist.m3u8",
+      "name": "Đồng Tháp 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "dongthap1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/THDT_DongThap.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://618b88f69e53b.streamlock.net/THDT2/thdttv2/chunklist.m3u8",
+      "name": "Đồng Tháp 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "dongthap2",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/THDT2_DongThap.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/dp-vinhlong1tv/playlist_720p.m3u8",
+      "name": "Vĩnh Long 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vinhlong1hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/THVL1_VinhLong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=26",
+      "name": "Vĩnh Long 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vinhlong2hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/THVL2_VinhLong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=219",
+      "name": "Vĩnh Long 3",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vinhlong3hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/THVL3_VinhLong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=220",
+      "name": "Vĩnh Long 4",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vinhlong4hd",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/THVL4_VinhLong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=91",
+      "name": "Vĩnh Long 5",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "vinhlong5hd",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/THVL5_VinhLong.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://tv.angiangtv.vn/live/kgtv/kgtv.m3u8",
+      "name": "An Giang 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "angiang1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/ATV1_AnGiang.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://tv.angiangtv.vn/live/kgtv2/kgtv2.m3u8",
+      "name": "An Giang 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "angiang2",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/ATV2_AnGiang.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://tv.angiangtv.vn/live/kgtv1/kgtv1.m3u8",
+      "name": "An Giang 3",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "angiang3",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/ATV3_AnGiang.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.canthotv.vn/live/tv/chunklist.m3u8",
+      "name": "Cần Thơ 1",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "cantho1",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/CanTho1.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.canthotv.vn/cs2/live.stream/chunklist.m3u8",
+      "name": "Cần Thơ 2",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "cantho2",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/CanTho2.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://live.canthotv.vn/cs3/tv/chunklist.m3u8",
+      "name": "Cần Thơ 3",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "cantho3",
+        "tvg-logo": "https://raw.githubusercontent.com/ntd249/logochannel/refs/heads/main/CanTho3.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
+    },
+    {
+      "provider": "http",
+      "stream": "https://tv.ctvcamau.vn/live/tv/tv.m3u8",
+      "name": "Cà Mau",
+      "duration": "-1",
+      "attributes": {
+        "tvg-id": "camau",
+        "tvg-logo": "https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/CTV_CaMau.png",
+        "group-title": "Địa phương"
+      },
+      "enabled": true,
+      "tags": [
+        "tv"
+      ]
     }
-  ]
+  ],
+  "http_source_commit": "1ebfae910447cf125d7ef6d16ecdf24c755b60be"
 }
