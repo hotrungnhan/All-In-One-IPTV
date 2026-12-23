@@ -29,7 +29,6 @@ PROFILE_PATH = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,79}")
 GROUP_TAGS = {
     "FPT Advertisement": "ads",
     "FPT Service": "service",
-    "FPT Advertisement": "service",
     "MyTV Service": "service",
     "Viettel Service": "service",
     "Phát Thanh": "radio",

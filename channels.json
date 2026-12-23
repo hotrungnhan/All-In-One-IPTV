@@ -3380,7 +3380,8 @@
       },
       "enabled": true,
       "tags": [
-        "service"
+        "service",
+        "ads"
       ]
     },
     {
@@ -3394,7 +3395,8 @@
       },
       "enabled": true,
       "tags": [
-        "service"
+        "service",
+        "ads"
       ]
     },
     {
@@ -3408,7 +3410,8 @@
       },
       "enabled": true,
       "tags": [
-        "service"
+        "service",
+        "ads"
       ]
     },
     {
@@ -3422,7 +3425,8 @@
       },
       "enabled": true,
       "tags": [
-        "service"
+        "service",
+        "ads"
       ]
     },
     {

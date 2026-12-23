@@ -429,11 +429,3 @@ udp://@225.1.2.152:30120
 udp://@225.1.2.153:30120
 #EXTINF:0 tvg-id="" group-title="FPT Service" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/994b6f1e283eddfd06b36a3022641f4b06e841eb/FPT_Play.png",Event 203 (H265 UHD)
 udp://@225.1.2.203:30120
-#EXTINF:0 tvg-id="" group-title="FPT Advertisement",Dolife Hospital
-udp://@225.1.1.127:30120
-#EXTINF:0 tvg-id="" group-title="FPT Advertisement",Grand Phoenix Hotel
-udp://@225.1.1.66:30120
-#EXTINF:0 tvg-id="" group-title="FPT Advertisement",The Mira Hotel
-udp://@225.1.1.123:30120
-#EXTINF:0 tvg-id="" group-title="FPT Advertisement",The Ocean Resort
-udp://@225.1.1.121:30120
