@@ -185,8 +185,6 @@ rtp://@232.84.3.13:11974
 rtp://@232.84.2.125:8538
 #EXTINF:0 tvg-id="" group-title="04 Tin tức & Chính luận" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/RT_Deutsch.png" tvg-source-group="Quốc Tế (SD)",Russia Today Deutsch
 rtp://@232.84.3.45:11782
-#EXTINF:0 tvg-id="" group-title="04 Tin tức & Chính luận" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Feed Quốc Hội
-rtp://@232.84.3.1:10278
 #EXTINF:0 tvg-id="onsports" group-title="05 Thể thao" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/ON_Sports.png" tvg-source-group="VTVcab",ON Sports (HD 8.5Mbps)
 rtp://@232.84.3.242:11374
 #EXTINF:0 tvg-id="onsportsplus" group-title="05 Thể thao" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/ON_Sports_Plus.png" tvg-source-group="VTVcab",ON Sports+ (HD 8.5Mbps)
@@ -677,6 +675,8 @@ rtp://@232.84.3.136:10720
 rtp://@232.84.1.45:8250
 #EXTINF:0 tvg-id="" group-title="14 Quốc tế" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/WDR.png" tvg-source-group="Quốc Tế (SD)",WDR
 rtp://@232.84.3.38:11824
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Feed Quốc Hội
+rtp://@232.84.3.1:10278
 #EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Event 801
 rtp://@232.84.2.175:10858
 #EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Event 802
