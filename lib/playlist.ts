@@ -32,6 +32,7 @@ const published = 'https://raw.githubusercontent.com/hotrungnhan/iptv/refs/heads
 const extinf = /^#EXTINF:(-?\d+(?:\.\d+)?)(\s+(?:[\w-]+="[^"]*"\s*)+)?,(.*)$/;
 const attribute = /([\w-]+)="([^"]*)"/g;
 const adGroup = 'Quảng cáo';
+export const adSourceGroups = new Set(['FPT Advertisement', 'FPT Service', 'Viettel Service', 'MyTV Service']);
 const sort = new Intl.Collator('vi', { sensitivity: 'base' });
 
 export function searchKey(text: string) {
@@ -55,6 +56,7 @@ export function parsePlaylist(contents: string, provider: string): Playlist {
       if (pending || !entry) throw new Error(`${provider}: invalid #EXTINF entry`);
       const [, duration, metadata, name] = entry;
       const attributes = Object.fromEntries([...(metadata ?? '').matchAll(attribute)].map(([, key, value]) => [key, value]));
+      if (adSourceGroups.has(attributes['tvg-source-group'])) attributes['tvg-tag'] = 'ads';
       pending = { duration, attributes, name, directives: [] };
     } else if (line.startsWith('#')) {
       if (pending && /^#EXT\w+[:=]/.test(line)) pending.directives.push(line);
@@ -80,9 +82,7 @@ export async function loadPlaylists(local = false) {
     const path = `${playlistDirectory}/${filename}`;
     if (!local) {
       try {
-        const source = new URL(`${published}/${path}`);
-        if (process.env.VERCEL_URL) source.searchParams.set('deployment', process.env.VERCEL_URL);
-        return [provider, parsePlaylist(await fetchM3U(source.href), provider)] as const;
+        return [provider, parsePlaylist(await fetchM3U(`${published}/${path}`), provider)] as const;
       } catch {
         // Use the bundled M3U if GitHub is unavailable.
       }

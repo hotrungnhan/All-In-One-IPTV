@@ -1,4 +1,4 @@
-import { searchKey, type Playlist } from '../lib/playlist.ts';
+import { adSourceGroups, searchKey, type Playlist } from '../lib/playlist.ts';
 
 const titles = [
   'VTV',
@@ -60,8 +60,6 @@ const regions = {
 };
 const regionByChannel = new Map(Object.entries(regions).flatMap(([number, channels]) =>
   channels.map((channel) => [channel, Number(number)] as const)));
-
-const adSourceGroups = new Set(['FPT Advertisement', 'FPT Service', 'Viettel Service', 'MyTV Service']);
 
 function tagFor(group: string, name: string) {
   if (adSourceGroups.has(group) || name.toLowerCase() === 'mytv promo') return 'ads';
