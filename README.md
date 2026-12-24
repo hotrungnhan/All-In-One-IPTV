@@ -1,14 +1,14 @@
-# All-In-One IPTV
+# Nhan IPTV
 
 Danh sách kênh HTTP và multicast cho FPT, Viettel và VNPT/MyTV. Mở trình tạo playlist, chọn nguồn và nhóm kênh, rồi sao chép URL M3U vào ứng dụng IPTV. [Vercel](https://nhan-iptv.vercel.app/)
 
 ## Nguồn dữ liệu và ghi công
 
-- Cảm ơn **khanh71** đã xây dựng dự án gốc và duy trì danh sách kênh HTTP. Kho hiện tại là bản fork của dự án này và lấy danh sách HTTP từ tệp nguồn của tác giả. [khanh71/All-In-One-IPTV](https://github.com/khanh71/All-In-One-IPTV) · [Nguồn HTTP](https://github.com/khanh71/All-In-One-IPTV/blob/main/http-iptv.m3u)
+- Cảm ơn **khanh71** đã xây dựng All-In-One-IPTV và duy trì danh sách kênh HTTP. Nhan IPTV phát triển từ dự án này và lấy danh sách HTTP từ tệp nguồn của tác giả. [khanh71/All-In-One-IPTV](https://github.com/khanh71/All-In-One-IPTV) · [Nguồn HTTP](https://github.com/khanh71/All-In-One-IPTV/blob/main/http-iptv.m3u)
 - Cảm ơn **ntd249** đã tổng hợp và chia sẻ danh sách multicast cho ba nhà mạng. FPT lấy từ `fptudp`, Viettel từ `viettelrtp`, và VNPT/MyTV từ `mytvrtp`. [ntd249/ntdiptv](https://github.com/ntd249/ntdiptv)
 - Logo được tải từ bản fork **hotrungnhan/logochannel**, gồm ảnh có sẵn của **ntd249** và ảnh bổ sung. Các thay đổi để TV có thể tải logo từ GitHub đã được gửi về upstream. [Kho logo gốc](https://github.com/ntd249/logochannel) · [Bản fork logo](https://github.com/hotrungnhan/logochannel) · [PR bổ sung logo](https://github.com/ntd249/logochannel/pull/1) · [PR cập nhật playlist](https://github.com/ntd249/ntdiptv/pull/2)
 
-Bản fork này bổ sung nhóm kênh, bộ lọc và trình tạo URL udpxy. Ứng dụng IPTV tải tệp M3U rồi kết nối trực tiếp tới nguồn phát hoặc udpxy của bạn.
+Nhan IPTV bổ sung nhóm kênh, bộ lọc và trình tạo URL udpxy. Ứng dụng IPTV tải tệp M3U rồi kết nối trực tiếp tới nguồn phát hoặc udpxy của bạn.
 
 ## Cách sử dụng
 
@@ -41,8 +41,8 @@ GitHub Actions chạy [`scripts/refresh.ts`](scripts/refresh.ts) hằng ngày l�
 Dự án dùng Bun để chạy TypeScript, React, Vite và Tailwind CSS cho giao diện, Hono cho API. Cài Bun rồi chạy các lệnh sau.
 
 ```sh
-git clone https://github.com/hotrungnhan/All-In-One-IPTV.git
-cd All-In-One-IPTV
+git clone https://github.com/hotrungnhan/nhan-iptv.git
+cd nhan-iptv
 bun install --frozen-lockfile
 bun run dev
 ```
@@ -59,4 +59,4 @@ Mở `http://localhost:5173/`. Vite phục vụ giao diện và API trên cùng 
   bun scripts/refresh.ts
   ```
 
-- Fork kho này, tạo nhánh riêng và mở PR vào nhánh `main`. Trong PR, mô tả thay đổi, ghi công các nguồn đã dùng và nêu cách kiểm tra. [Gửi pull request](https://github.com/hotrungnhan/All-In-One-IPTV/pulls)
+- Fork kho này, tạo nhánh riêng và mở PR vào nhánh `main`. Trong PR, mô tả thay đổi, ghi công các nguồn đã dùng và nêu cách kiểm tra. [Gửi pull request](https://github.com/hotrungnhan/nhan-iptv/pulls)
