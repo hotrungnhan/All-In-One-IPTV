@@ -28,7 +28,7 @@ export type Filters = {
 
 export type GroupOption = { name: string; count: number; default: boolean };
 
-const published = 'https://raw.githubusercontent.com/hotrungnhan/nhan-iptv/refs/heads/main';
+const published = 'https://raw.githubusercontent.com/hotrungnhan/iptv/refs/heads/main';
 const extinf = /^#EXTINF:(-?\d+(?:\.\d+)?)(\s+(?:[\w-]+="[^"]*"\s*)+)?,(.*)$/;
 const attribute = /([\w-]+)="([^"]*)"/g;
 const adGroup = 'Quảng cáo';
