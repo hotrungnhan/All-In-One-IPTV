@@ -283,151 +283,151 @@ udp://@225.1.1.196:30120
 udp://@225.1.1.47:30120
 #EXTINF:0 tvg-id="tv5monde" group-title="14 Quốc tế" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/TV5_Monde_Asie.png" tvg-source-group="Quốc Tế (HD)",TV5 Monde Asie (HD 8Mbps)
 udp://@225.1.1.200:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",FPT Giới Thiệu Chương Trình
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",FPT Giới Thiệu Chương Trình
 udp://@225.1.1.2:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",FPT Giới Thiệu Chương Trình
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",FPT Giới Thiệu Chương Trình
 udp://@225.1.4.199:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Multiscreen
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Multiscreen
 udp://@225.1.1.21:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Multiscreen
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Multiscreen
 udp://@225.1.1.22:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Multiscreen
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Multiscreen
 udp://@225.1.1.23:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 10
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 10
 udp://@225.1.1.10:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 12
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 12
 udp://@225.1.1.12:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 15
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 15
 udp://@225.1.1.15:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 17
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 17
 udp://@225.1.1.17:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 19
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 19
 udp://@225.1.1.19:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 20
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 20
 udp://@225.1.1.20:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 27
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 27
 udp://@225.1.1.27:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 28
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 28
 udp://@225.1.1.28:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 30
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 30
 udp://@225.1.1.30:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 31
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 31
 udp://@225.1.1.31:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 32
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 32
 udp://@225.1.1.32:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 33
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 33
 udp://@225.1.1.33:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 34
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 34
 udp://@225.1.1.34:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 35
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 35
 udp://@225.1.1.35:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 37
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 37
 udp://@225.1.1.37:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 38
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 38
 udp://@225.1.1.38:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 48
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 48
 udp://@225.1.1.48:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 49
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 49
 udp://@225.1.1.49:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 50
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 50
 udp://@225.1.1.50:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 51
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 51
 udp://@225.1.1.51:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 52
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 52
 udp://@225.1.1.52:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 53
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 53
 udp://@225.1.1.53:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 54
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 54
 udp://@225.1.1.54:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 55
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 55
 udp://@225.1.1.55:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 56
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 56
 udp://@225.1.1.56:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 57
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 57
 udp://@225.1.1.57:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 58
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 58
 udp://@225.1.1.58:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 59
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 59
 udp://@225.1.1.59:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 68
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 68
 udp://@225.1.1.68:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 69
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 69
 udp://@225.1.1.69:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 70
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 70
 udp://@225.1.1.70:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 71
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 71
 udp://@225.1.1.71:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 72
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 72
 udp://@225.1.1.72:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 78
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 78
 udp://@225.1.1.78:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 79
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 79
 udp://@225.1.1.79:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 80
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 80
 udp://@225.1.1.80:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 81
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 81
 udp://@225.1.1.81:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 82
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 82
 udp://@225.1.1.82:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 83
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 83
 udp://@225.1.1.83:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 84
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 84
 udp://@225.1.1.84:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 85
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 85
 udp://@225.1.1.85:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 86
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 86
 udp://@225.1.1.86:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 87
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 87
 udp://@225.1.1.87:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 88
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 88
 udp://@225.1.1.88:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 89
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 89
 udp://@225.1.1.89:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 92
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 92
 udp://@225.1.1.92:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 93
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 93
 udp://@225.1.1.93:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 94
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 94
 udp://@225.1.1.94:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 95
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 95
 udp://@225.1.1.95:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 96
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 96
 udp://@225.1.1.96:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 97
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 97
 udp://@225.1.1.97:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 100
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 100
 udp://@225.1.1.100:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 101
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 101
 udp://@225.1.1.101:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 48 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 48 (H265 FHD)
 udp://@225.1.2.48:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 49 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 49 (H265 FHD)
 udp://@225.1.2.49:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 50 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 50 (H265 FHD)
 udp://@225.1.2.50:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 53 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 53 (H265 FHD)
 udp://@225.1.2.53:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 57 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 57 (H265 FHD)
 udp://@225.1.2.57:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 58 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 58 (H265 FHD)
 udp://@225.1.2.58:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 59 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 59 (H265 FHD)
 udp://@225.1.2.59:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 80 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 80 (H265 FHD)
 udp://@225.1.2.80:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 82 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 82 (H265 FHD)
 udp://@225.1.2.82:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 84 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 84 (H265 FHD)
 udp://@225.1.2.84:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 89 (H265 FHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 89 (H265 FHD)
 udp://@225.1.2.89:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 150 (H265 UHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 150 (H265 UHD)
 udp://@225.1.2.150:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 152 (H265 UHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 152 (H265 UHD)
 udp://@225.1.2.152:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 153 (H265 UHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 153 (H265 UHD)
 udp://@225.1.2.153:30120
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="service",Event 203 (H265 UHD)
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/FPT_Play.png" tvg-source-group="FPT Service" tvg-tag="ads",Event 203 (H265 UHD)
 udp://@225.1.2.203:30120
 #EXTINF:0 tvg-id="" group-title="16 Khác" tvg-source-group="FPT Advertisement" tvg-tag="ads",Dolife Hospital
 udp://@225.1.1.127:30120

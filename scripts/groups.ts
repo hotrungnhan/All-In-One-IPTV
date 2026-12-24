@@ -62,7 +62,7 @@ const regionByChannel = new Map(Object.entries(regions).flatMap(([number, channe
   channels.map((channel) => [channel, Number(number)] as const)));
 
 function tagFor(group: string, name: string) {
-  if (group === 'FPT Advertisement' || name.toLowerCase() === 'mytv promo') return 'ads';
+  if (group === 'FPT Advertisement' || group === 'FPT Service' || name.toLowerCase() === 'mytv promo') return 'ads';
   if (group === 'Phát Thanh') return 'radio';
   if (group.endsWith(' Service') || name.startsWith('(')) return 'service';
   return 'tv';
