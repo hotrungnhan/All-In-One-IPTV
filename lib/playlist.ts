@@ -80,7 +80,9 @@ export async function loadPlaylists(local = false) {
     const path = `${playlistDirectory}/${filename}`;
     if (!local) {
       try {
-        return [provider, parsePlaylist(await fetchM3U(`${published}/${path}`), provider)] as const;
+        const source = new URL(`${published}/${path}`);
+        if (process.env.VERCEL_URL) source.searchParams.set('deployment', process.env.VERCEL_URL);
+        return [provider, parsePlaylist(await fetchM3U(source.href), provider)] as const;
       } catch {
         // Use the bundled M3U if GitHub is unavailable.
       }
