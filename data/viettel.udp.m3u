@@ -213,27 +213,27 @@ rtp://@239.12.251.38:5000
 rtp://@239.12.251.33:5000
 #EXTINF:0 tvg-id="voh677" group-title="15 Radio" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/VOH87.7MHz.png" tvg-source-group="Phát Thanh" tvg-tag="radio",VOH 87.7 MHz
 rtp://@239.12.251.36:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",MOSAIC
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",MOSAIC
 rtp://@239.12.251.151:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",TV360+10
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",TV360+10
 rtp://@239.12.252.6:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",TV360+11
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",TV360+11
 rtp://@239.12.252.8:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",TV360+16
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",TV360+16
 rtp://@239.12.251.4:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",TV360 Social Stream
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",TV360 Social Stream
 rtp://@239.12.252.10:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",Hướng Dẫn Dịch Vụ Viettel
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",Hướng Dẫn Dịch Vụ Viettel
 rtp://@239.12.252.126:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",Hướng Dẫn Dịch Vụ Viettel
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",Hướng Dẫn Dịch Vụ Viettel
 rtp://@239.12.251.150:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",Hướng Dẫn Dịch Vụ Viettel
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",Hướng Dẫn Dịch Vụ Viettel
 rtp://@239.12.252.36:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",Hướng Dẫn Dịch Vụ Viettel
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",Hướng Dẫn Dịch Vụ Viettel
 rtp://@239.12.251.183:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",Hướng Dẫn Dịch Vụ Viettel
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",Hướng Dẫn Dịch Vụ Viettel
 rtp://@239.12.252.58:5000
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="service",Hướng Dẫn Dịch Vụ Viettel
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Viettel_TV.png" tvg-source-group="Viettel Service" tvg-tag="ads",Hướng Dẫn Dịch Vụ Viettel
 rtp://@239.12.251.79:5000
 #EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/BTV6_ON_Home_Shopping.png" tvg-source-group="Mua Sắm",BTV6
 rtp://@239.12.251.24:5000

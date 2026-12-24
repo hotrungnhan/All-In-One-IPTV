@@ -61,8 +61,10 @@ const regions = {
 const regionByChannel = new Map(Object.entries(regions).flatMap(([number, channels]) =>
   channels.map((channel) => [channel, Number(number)] as const)));
 
+const adSourceGroups = new Set(['FPT Advertisement', 'FPT Service', 'Viettel Service', 'MyTV Service']);
+
 function tagFor(group: string, name: string) {
-  if (group === 'FPT Advertisement' || group === 'FPT Service' || name.toLowerCase() === 'mytv promo') return 'ads';
+  if (adSourceGroups.has(group) || name.toLowerCase() === 'mytv promo') return 'ads';
   if (group === 'Phát Thanh') return 'radio';
   if (group.endsWith(' Service') || name.startsWith('(')) return 'service';
   return 'tv';

@@ -185,7 +185,7 @@ rtp://@232.84.3.13:11974
 rtp://@232.84.2.125:8538
 #EXTINF:0 tvg-id="" group-title="04 Tin tức & Chính luận" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/RT_Deutsch.png" tvg-source-group="Quốc Tế (SD)",Russia Today Deutsch
 rtp://@232.84.3.45:11782
-#EXTINF:0 tvg-id="" group-title="04 Tin tức & Chính luận" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="service",Feed Quốc Hội
+#EXTINF:0 tvg-id="" group-title="04 Tin tức & Chính luận" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Feed Quốc Hội
 rtp://@232.84.3.1:10278
 #EXTINF:0 tvg-id="onsports" group-title="05 Thể thao" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/ON_Sports.png" tvg-source-group="VTVcab",ON Sports (HD 8.5Mbps)
 rtp://@232.84.3.242:11374
@@ -677,25 +677,25 @@ rtp://@232.84.3.136:10720
 rtp://@232.84.1.45:8250
 #EXTINF:0 tvg-id="" group-title="14 Quốc tế" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/WDR.png" tvg-source-group="Quốc Tế (SD)",WDR
 rtp://@232.84.3.38:11824
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="service",Event 801
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Event 801
 rtp://@232.84.2.175:10858
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="service",Event 802
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Event 802
 rtp://@232.84.2.176:10864
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="service",Event 803
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Event 803
 rtp://@232.84.2.195:10954
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="service",Event 804
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Event 804
 rtp://@232.84.2.196:10960
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="service",Mosaic
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",Mosaic
 rtp://@232.84.3.173:9432
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Melia_Hotels_International.png" tvg-source-group="MyTV Service" tvg-tag="service",Meliã Hotels International
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Melia_Hotels_International.png" tvg-source-group="MyTV Service" tvg-tag="ads",Meliã Hotels International
 rtp://@232.84.2.54:10534
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Melia_Hotels_International.png" tvg-source-group="MyTV Service" tvg-tag="service",Meliã Hotels International
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Melia_Hotels_International.png" tvg-source-group="MyTV Service" tvg-tag="ads",Meliã Hotels International
 rtp://@232.84.1.197:11080
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Vinpearl.png" tvg-source-group="MyTV Service" tvg-tag="service",Vin Pearl
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Vinpearl.png" tvg-source-group="MyTV Service" tvg-tag="ads",Vin Pearl
 rtp://@232.84.1.239:10302
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Laguna_LangCo.png" tvg-source-group="MyTV Service" tvg-tag="service",Laguna Lăng Cô
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Laguna_LangCo.png" tvg-source-group="MyTV Service" tvg-tag="ads",Laguna Lăng Cô
 rtp://@232.84.2.56:10546
-#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Marriott_Bonvoy.png" tvg-source-group="MyTV Service" tvg-tag="service",Marriott Bonvoy
+#EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/Marriott_Bonvoy.png" tvg-source-group="MyTV Service" tvg-tag="ads",Marriott Bonvoy
 rtp://@232.84.1.159:10422
 #EXTINF:0 tvg-id="" group-title="16 Khác" tvg-logo="https://raw.githubusercontent.com/hotrungnhan/logochannel/refs/heads/main/MyTV.png" tvg-source-group="MyTV Service" tvg-tag="ads",MyTV Promo
 rtp://@232.84.3.195:11092
