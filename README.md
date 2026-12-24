@@ -1,6 +1,6 @@
 # IPTV
 
-Danh sách kênh HTTP và multicast cho FPT, Viettel và VNPT/MyTV. Mở trình tạo playlist, chọn nguồn và nhóm kênh, rồi sao chép URL M3U vào ứng dụng IPTV. [Vercel](https://nhan-iptv.vercel.app/)
+Danh sách kênh HTTP và multicast cho FPT, Viettel và VNPT/MyTV. Mở trình tạo playlist, chọn nguồn và nhóm kênh, rồi sao chép URL M3U vào ứng dụng IPTV. [Vercel](https://iptv-htn.vercel.app/)
 
 ## Nguồn dữ liệu và ghi công
 
@@ -12,7 +12,7 @@ Dự án bổ sung nhóm kênh, bộ lọc và trình tạo URL udpxy. Ứng d�
 
 ## Cách sử dụng
 
-1. Mở [trình tạo playlist](https://nhan-iptv.vercel.app/) và chọn **HTTP** hoặc **UDP**. Với **UDP**, chọn FPT, Viettel hoặc VNPT/MyTV. Playlist FPT dùng UDP, còn Viettel và VNPT/MyTV dùng RTP.
+1. Mở [trình tạo playlist](https://iptv-htn.vercel.app/) và chọn **HTTP** hoặc **UDP**. Với **UDP**, chọn FPT, Viettel hoặc VNPT/MyTV. Playlist FPT dùng UDP, còn Viettel và VNPT/MyTV dùng RTP.
 2. Giữ **Dùng udpxy** nếu bạn chạy udpxy trong mạng của mình. Thay địa chỉ mẫu `http://192.168.1.1:4022` bằng địa chỉ của bạn. Bỏ chọn nếu ứng dụng có thể nhận multicast trực tiếp từ mạng IPTV của nhà mạng. [Tài liệu udpxy](https://github.com/pcherenkov/udpxy/blob/master/chipmunk/doc/en/udpxy.1)
 3. Bật **Chọn nhóm kênh** nếu chỉ muốn lấy một số nhóm. Playlist mặc định bỏ qua kênh quảng cáo. Có thể đưa các kênh này vào bằng cách chọn **Quảng cáo**.
 4. Bấm **Sao chép URL** rồi dán vào mục thêm playlist bằng URL trong ứng dụng IPTV. Chọn **Tải M3U** nếu ứng dụng yêu cầu tệp.
@@ -21,12 +21,12 @@ Dự án bổ sung nhóm kênh, bộ lọc và trình tạo URL udpxy. Ứng d�
 
 | Nguồn | Playlist | Playlist qua udpxy mẫu |
 | --- | --- | --- |
-| HTTP | [http.m3u](https://nhan-iptv.vercel.app/http.m3u) | |
-| FPT | [fpt.udp.m3u](https://nhan-iptv.vercel.app/fpt.udp.m3u) | [FPT udpxy](https://nhan-iptv.vercel.app/fpt.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022) |
-| Viettel | [viettel.udp.m3u](https://nhan-iptv.vercel.app/viettel.udp.m3u) | [Viettel udpxy](https://nhan-iptv.vercel.app/viettel.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022) |
-| VNPT / MyTV | [vnpt.udp.m3u](https://nhan-iptv.vercel.app/vnpt.udp.m3u) | [VNPT udpxy](https://nhan-iptv.vercel.app/vnpt.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022) |
+| HTTP | [http.m3u](https://iptv-htn.vercel.app/http.m3u) | |
+| FPT | [fpt.udp.m3u](https://iptv-htn.vercel.app/fpt.udp.m3u) | [FPT udpxy](https://iptv-htn.vercel.app/fpt.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022) |
+| Viettel | [viettel.udp.m3u](https://iptv-htn.vercel.app/viettel.udp.m3u) | [Viettel udpxy](https://iptv-htn.vercel.app/viettel.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022) |
+| VNPT / MyTV | [vnpt.udp.m3u](https://iptv-htn.vercel.app/vnpt.udp.m3u) | [VNPT udpxy](https://iptv-htn.vercel.app/vnpt.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022) |
 
-Có thể truyền `proxy` để đặt địa chỉ udpxy và lặp tham số `group` để chọn nhiều nhóm. `group=VTV` và `group=01 VTV` cho cùng kết quả. [Ví dụ VNPT qua udpxy chỉ lấy nhóm VTV](https://nhan-iptv.vercel.app/vnpt.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022&group=01%20VTV)
+Có thể truyền `proxy` để đặt địa chỉ udpxy và lặp tham số `group` để chọn nhiều nhóm. `group=VTV` và `group=01 VTV` cho cùng kết quả. [Ví dụ VNPT qua udpxy chỉ lấy nhóm VTV](https://iptv-htn.vercel.app/vnpt.udp.m3u?proxy=http%3A%2F%2F192.168.1.1%3A4022&group=01%20VTV)
 
 ## Cập nhật dữ liệu
 
